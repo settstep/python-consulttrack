@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Advisors</h2>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Initials</th>
+        <th>Active</th>
+    </tr>
+
+    {% for advisor in advisors %}
+
+    <tr>
+        <td>{{ advisor.id }}</td>
+        <td>{{ advisor.name }}</td>
+        <td>{{ advisor.initials }}</td>
+        <td>{{ advisor.active }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
