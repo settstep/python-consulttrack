@@ -13,4 +13,7 @@ def create_app():
     db.init_app(app)
     migrate.init_app(app, db)
 
+    from app.routes.main import main_bp
+    app.register_blueprint(main_bp)
+
     return app
