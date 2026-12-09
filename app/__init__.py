@@ -12,4 +12,6 @@ def create_app():
     from app.routes.main import main_bp
     app.register_blueprint(main_bp)
 
+    from app.models import Advisor
+
     return app
