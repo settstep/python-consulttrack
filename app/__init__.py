@@ -1,6 +1,7 @@
 from flask import Flask
 from app.extensions import db, migrate
 from app.version import VERSION
+from app.models import Advisor, Consultation
 
 def create_app():
     app = Flask(__name__)
@@ -20,6 +21,6 @@ def create_app():
     from app.routes.advisors import advisor_bp
     app.register_blueprint(advisor_bp)
 
-    from app.models import Advisor
+    from app.models import Advisor, Consultation
 
     return app
