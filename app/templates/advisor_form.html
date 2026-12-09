@@ -2,7 +2,13 @@
 
 {% block content %}
 
-<h2>Add Advisor</h2>
+<h2>
+    {% if advisor %}
+        Edit Advisor
+    {% else %}
+        Add Advisor
+    {% endif %}
+</h2>
 
 <form method="post">
 
@@ -11,6 +17,7 @@
         <input
             type="text"
             name="name"
+            value="{{ advisor.name if advisor else '' }}"
             required
         >
     </p>
@@ -20,6 +27,7 @@
         <input
             type="text"
             name="initials"
+            value="{{ advisor.initials if advisor else '' }}"
             required
             maxlength="10"
         >

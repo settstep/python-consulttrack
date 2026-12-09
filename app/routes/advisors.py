@@ -39,5 +39,28 @@ def advisor_new():
         )
 
     return render_template(
-        "advisor_form.html"
+        "advisor_form.html",
+        advisor=None
+    )
+
+
+@advisor_bp.route("/advisors/<int:advisor_id>/edit", methods=["GET", "POST"])
+def advisor_edit(advisor_id):
+
+    advisor = Advisor.query.get_or_404(advisor_id)
+
+    if request.method == "POST":
+
+        advisor.name = request.form["name"]
+        advisor.initials = request.form["initials"]
+
+        db.session.commit()
+
+        return redirect(
+            url_for("advisor.advisor_list")
+        )
+
+    return render_template(
+        "advisor_form.html",
+        advisor=advisor
     )
