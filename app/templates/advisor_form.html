@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Add Advisor</h2>
+
+<form method="post">
+
+    <p>
+        <label>Name</label><br>
+        <input
+            type="text"
+            name="name"
+            required
+        >
+    </p>
+
+    <p>
+        <label>Initials</label><br>
+        <input
+            type="text"
+            name="initials"
+            required
+            maxlength="10"
+        >
+    </p>
+
+    <p>
+        <button type="submit">
+            Save
+        </button>
+    </p>
+
+</form>
+
+<p>
+    <a href="/advisors">Back</a>
+</p>
+
+{% endblock %}

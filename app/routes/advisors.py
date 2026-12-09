@@ -1,5 +1,6 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, request, redirect, url_for
 
+from app.extensions import db
 from app.models.advisor import Advisor
 
 advisor_bp = Blueprint(
@@ -17,4 +18,26 @@ def advisor_list():
     return render_template(
         "advisors.html",
         advisors=advisors
+    )
+
+
+@advisor_bp.route("/advisors/new", methods=["GET", "POST"])
+def advisor_new():
+
+    if request.method == "POST":
+
+        advisor = Advisor(
+            name=request.form["name"],
+            initials=request.form["initials"]
+        )
+
+        db.session.add(advisor)
+        db.session.commit()
+
+        return redirect(
+            url_for("advisor.advisor_list")
+        )
+
+    return render_template(
+        "advisor_form.html"
     )
