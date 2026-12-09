@@ -25,3 +25,7 @@ It allows advisors and counselors to document consultations, store anonymized cl
 ## License
 
 MIT
+
+## Version
+
+0.1.0-dev
