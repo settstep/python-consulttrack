@@ -25,10 +25,11 @@ def advisor_list():
 def advisor_new():
 
     if request.method == "POST":
-
+        
         advisor = Advisor(
             name=request.form["name"],
-            initials=request.form["initials"]
+            initials=request.form["initials"],
+            active="active" in request.form
         )
 
         db.session.add(advisor)
@@ -53,6 +54,7 @@ def advisor_edit(advisor_id):
 
         advisor.name = request.form["name"]
         advisor.initials = request.form["initials"]
+        advisor.active = "active" in request.form
 
         db.session.commit()
 

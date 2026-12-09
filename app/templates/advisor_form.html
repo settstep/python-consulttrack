@@ -34,6 +34,19 @@
     </p>
 
     <p>
+        <label>
+            <input
+                type="checkbox"
+                name="active"
+                {% if advisor is none or advisor.active %}
+                    checked
+                {% endif %}
+            >
+            Active
+        </label>
+    </p>
+
+    <p>
         <button type="submit">
             Save
         </button>

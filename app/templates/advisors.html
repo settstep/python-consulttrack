@@ -26,7 +26,13 @@
         <td>{{ advisor.id }}</td>
         <td>{{ advisor.name }}</td>
         <td>{{ advisor.initials }}</td>
-        <td>{{ advisor.active }}</td>
+        <td>
+            {% if advisor.active %}
+                ✅ Active
+            {% else %}
+                ❌ Inactive
+            {% endif %}
+        </td>
         <td>
             <a href="/advisors/{{ advisor.id }}/edit">
                 Edit
