@@ -24,6 +24,9 @@
         <th>Initial</th>
         <th>Follow-Up</th>
         <th>Referral</th>
+        <th>Relative</th>
+        <th>Information</th>
+        <th>Companion</th>
     </tr>
 
     {% for consultation in consultations %}
@@ -44,6 +47,27 @@
         </td>
         <td>{{ consultation.follow_up_number }}</td>
         <td>{{ consultation.referral or "" }}</td>
+        <td>
+            {% if consultation.relative_consultation %}
+                ✅
+            {% else %}
+                ❌
+            {% endif %}
+        </td>
+        <td>
+            {% if consultation.information_request %}
+                ✅
+            {% else %}
+                ❌
+            {% endif %}
+        </td>
+        <td>
+            {% if consultation.consultation_with_companion %}
+                ✅
+            {% else %}
+                ❌
+            {% endif %}
+        </td>
     </tr>
 
     {% endfor %}
