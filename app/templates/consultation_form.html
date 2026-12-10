@@ -96,6 +96,52 @@
 
     </div>
 
+
+
+    <div class="mb-3">
+
+        <input
+            type="checkbox"
+            class="btn-check"
+            name="initial_consultation"
+            id="initial_consultation"
+            checked
+            autocomplete="off">
+
+        <label
+            class="btn btn-outline-success btn-lg"
+            for="initial_consultation">
+
+            Erstberatung
+
+        </label>
+
+    </div>
+
+
+
+    <div
+        class="mb-3"
+        id="followUpContainer"
+        style="display:none;">
+
+        <label
+            class="form-label">
+
+            Nummer der Folgeberatung
+
+        </label>
+
+        <input
+            type="number"
+            min="1"
+            name="follow_up_number"
+            value="1"
+            class="form-control">
+
+    </div>
+
+
     <p>
         <label>Postal Code</label><br>
         <input
@@ -130,5 +176,40 @@
     </p>
 
 </form>
+
+
+
+
+<script>
+
+function updateFollowUpVisibility() {
+    const initial =
+        document.getElementById(
+            "initial_consultation"
+        );
+    const container =
+        document.getElementById(
+            "followUpContainer"
+        );
+    container.style.display =
+        initial.checked
+            ? "none"
+            : "block";
+}
+
+document
+    .getElementById(
+        "initial_consultation"
+    )
+    .addEventListener(
+        "change",
+        updateFollowUpVisibility
+    );
+
+updateFollowUpVisibility();
+
+</script>
+
+
 
 {% endblock %}

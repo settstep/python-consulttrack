@@ -39,14 +39,20 @@ def consultation_new():
     ).all()
 
     if request.method == "POST":
-
+        initial_consultation = "initial_consultation" in request.form
+        follow_up_number = (
+            0
+            if initial_consultation
+            else int(request.form.get("follow_up_number", 1)))
         consultation = Consultation(
             consultation_date=datetime.strptime(request.form["consultation_date"], "%Y-%m-%d").date(),
             advisor_id=request.form["advisor_id"],
             disability_type=",".join(request.form.getlist("disability_type")),
             postal_code=request.form["postal_code"],
             topic=request.form["topic"],
-            contact_type=request.form["contact_type"]
+            contact_type=request.form["contact_type"],
+            initial_consultation=initial_consultation,
+            follow_up_number=follow_up_number
         )
 
         db.session.add(consultation)
@@ -61,5 +67,5 @@ def consultation_new():
         advisors=advisors,
         today=date.today(),
         disability_types=DISABILITY_TYPES,
-        contact_types=CONTACT_TYPES
+        contact_types=CONTACT_TYPES,
     )

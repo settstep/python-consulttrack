@@ -20,6 +20,9 @@
         <th>Type</th>
         <th>PLZ</th>
         <th>Topic</th>
+        <th>Contact</th>
+        <th>Initial</th>
+        <th>Follow-Up</th>
     </tr>
 
     {% for consultation in consultations %}
@@ -30,6 +33,15 @@
         <td>{{ consultation.disability_type }}</td>
         <td>{{ consultation.postal_code }}</td>
         <td>{{ consultation.topic }}</td>
+        <td>{{ consultation.contact_type }}</td>
+        <td>
+            {% if consultation.initial_consultation %}
+                ✅
+            {% else %}
+                ❌
+            {% endif %}
+        </td>
+        <td>{{ consultation.follow_up_number }}</td>
     </tr>
 
     {% endfor %}
