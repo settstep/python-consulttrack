@@ -35,18 +35,35 @@
     <p>
         <label>Disability Type</label><br>
 
-        <select
-            name="disability_type"
-            required
-            class="form-select"
-        >
-            <option value="KB">KB</option>
-            <option value="GB">GB</option>
-            <option value="LB">LB</option>
-            <option value="MB">MB</option>
-            <option value="PB">PB</option>
-            <option value="SB">SB</option>
-        </select>
+        <div class="mb-3">
+
+            <label class="form-label">
+                Behinderungsart
+            </label>
+
+            <br>
+
+            {% for code, label in disability_types %}
+
+                <input
+                    type="radio"
+                    class="btn-check"
+                    name="disability_type"
+                    id="{{ code }}"
+                    value="{{ code }}"
+                    required
+                >
+
+                <label
+                    class="btn btn-outline-primary mb-2"
+                    for="{{ code }}"
+                >
+                    {{ code }} - {{ label }}
+                </label>
+
+            {% endfor %}
+
+        </div>
     </p>
 
     <p>

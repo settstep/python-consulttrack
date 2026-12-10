@@ -30,6 +30,7 @@ def consultation_list():
 )
 def consultation_new():
     from datetime import date
+    from app.constants import DISABILITY_TYPES
 
     advisors = Advisor.query.filter_by(
         active=True
@@ -58,5 +59,6 @@ def consultation_new():
     return render_template(
         "consultation_form.html",
         advisors=advisors,
-        today=date.today()
+        today=date.today(),
+        disability_types=DISABILITY_TYPES
     )
