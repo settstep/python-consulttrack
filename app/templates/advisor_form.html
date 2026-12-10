@@ -19,6 +19,7 @@
             name="name"
             value="{{ advisor.name if advisor else '' }}"
             required
+            class="form-control"
         >
     </p>
 
@@ -30,6 +31,7 @@
             value="{{ advisor.initials if advisor else '' }}"
             required
             maxlength="10"
+            class="form-control"
         >
     </p>
 
@@ -47,15 +49,19 @@
     </p>
 
     <p>
-        <button type="submit">
+        <button type="submit" class="btn btn-primary btn-lg">
             Save
         </button>
     </p>
 
+    <p>
+        <a href="/advisors"
+            class="btn btn-secondary">
+            Back
+        </a>
+    </p>
 </form>
 
-<p>
-    <a href="/advisors">Back</a>
-</p>
+
 
 {% endblock %}

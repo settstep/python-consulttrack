@@ -11,6 +11,8 @@
         <input
             type="date"
             name="consultation_date"
+            class="form-control"
+            value="{{ today }}"
             required
         >
     </p>
@@ -20,6 +22,7 @@
         <select
             name="advisor_id"
             required
+            class="form-select"
         >
             {% for advisor in advisors %}
             <option value="{{ advisor.id }}">
@@ -35,6 +38,7 @@
         <select
             name="disability_type"
             required
+            class="form-select"
         >
             <option value="KB">KB</option>
             <option value="GB">GB</option>
@@ -51,6 +55,7 @@
             type="text"
             name="postal_code"
             required
+            class="form-control"
         >
     </p>
 
@@ -61,12 +66,21 @@
             rows="5"
             cols="50"
             required
+            class="form-control"
         ></textarea>
     </p>
 
-    <button type="submit">
+    <button type="submit" class="btn btn-primary btn-lg">
         Save
     </button>
+
+    <p>
+        <a
+            href="/consultations"
+            class="btn btn-secondary">
+            Back
+        </a>
+    </p>
 
 </form>
 

@@ -29,6 +29,7 @@ def consultation_list():
     methods=["GET", "POST"]
 )
 def consultation_new():
+    from datetime import date
 
     advisors = Advisor.query.filter_by(
         active=True
@@ -56,5 +57,6 @@ def consultation_new():
 
     return render_template(
         "consultation_form.html",
-        advisors=advisors
+        advisors=advisors,
+        today=date.today()
     )
