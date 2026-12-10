@@ -43,7 +43,7 @@ def consultation_new():
         consultation = Consultation(
             consultation_date=datetime.strptime(request.form["consultation_date"], "%Y-%m-%d").date(),
             advisor_id=request.form["advisor_id"],
-            disability_type=request.form["disability_type"],
+            disability_type=",".join(request.form.getlist("disability_type")),
             postal_code=request.form["postal_code"],
             topic=request.form["topic"],
             contact_type="personal"

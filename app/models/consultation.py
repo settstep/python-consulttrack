@@ -26,8 +26,8 @@ class Consultation(db.Model):
     )
 
     disability_type = db.Column(
-        db.String(2),
-        nullable=False
+        db.String(50),
+        nullable=True
     )
 
     topic = db.Column(
