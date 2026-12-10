@@ -64,6 +64,38 @@
         </div>
     </p>
 
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Kontaktart
+        </label>
+
+        <br>
+
+        {% for value, label in contact_types %}
+
+            <input
+                type="radio"
+                class="btn-check"
+                name="contact_type"
+                id="contact_{{ value }}"
+                value="{{ value }}"
+                required
+                autocomplete="off"
+            >
+
+            <label
+                class="btn btn-outline-success btn-lg mb-2"
+                for="contact_{{ value }}"
+            >
+                {{ label }}
+            </label>
+
+        {% endfor %}
+
+    </div>
+
     <p>
         <label>Postal Code</label><br>
         <input

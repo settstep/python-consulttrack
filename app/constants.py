@@ -6,3 +6,12 @@ DISABILITY_TYPES = [
     ("PB", "Psychische Behinderung"),
     ("SB", "Soziale Behinderung"),
 ]
+
+
+CONTACT_TYPES = [
+    ("personal", "Persönlich"),
+    ("telephone", "Telefonisch"),
+    ("online", "Online"),
+    ("email", "E-Mail"),
+    ("sms", "SMS"),
+]

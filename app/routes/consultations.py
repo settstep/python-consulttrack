@@ -30,7 +30,7 @@ def consultation_list():
 )
 def consultation_new():
     from datetime import date
-    from app.constants import DISABILITY_TYPES
+    from app.constants import (DISABILITY_TYPES, CONTACT_TYPES)
 
     advisors = Advisor.query.filter_by(
         active=True
@@ -46,7 +46,7 @@ def consultation_new():
             disability_type=",".join(request.form.getlist("disability_type")),
             postal_code=request.form["postal_code"],
             topic=request.form["topic"],
-            contact_type="personal"
+            contact_type=request.form["contact_type"]
         )
 
         db.session.add(consultation)
@@ -60,5 +60,6 @@ def consultation_new():
         "consultation_form.html",
         advisors=advisors,
         today=date.today(),
-        disability_types=DISABILITY_TYPES
+        disability_types=DISABILITY_TYPES,
+        contact_types=CONTACT_TYPES
     )
