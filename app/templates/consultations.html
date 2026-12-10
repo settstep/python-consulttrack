@@ -23,6 +23,7 @@
         <th>Contact</th>
         <th>Initial</th>
         <th>Follow-Up</th>
+        <th>Referral</th>
     </tr>
 
     {% for consultation in consultations %}
@@ -42,6 +43,7 @@
             {% endif %}
         </td>
         <td>{{ consultation.follow_up_number }}</td>
+        <td>{{ consultation.referral or "" }}</td>
     </tr>
 
     {% endfor %}

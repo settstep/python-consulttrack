@@ -44,6 +44,11 @@ def consultation_new():
             0
             if initial_consultation
             else int(request.form.get("follow_up_number", 1)))
+        referral = (
+            request.form["referral"]
+            if "has_referral" in request.form
+            else None
+        )
         consultation = Consultation(
             consultation_date=datetime.strptime(request.form["consultation_date"], "%Y-%m-%d").date(),
             advisor_id=request.form["advisor_id"],
@@ -52,7 +57,8 @@ def consultation_new():
             topic=request.form["topic"],
             contact_type=request.form["contact_type"],
             initial_consultation=initial_consultation,
-            follow_up_number=follow_up_number
+            follow_up_number=follow_up_number,
+            referral=referral
         )
 
         db.session.add(consultation)

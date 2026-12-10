@@ -163,6 +163,48 @@
         ></textarea>
     </p>
 
+
+
+
+    <div class="mb-3">
+        <input
+            type="checkbox"
+            class="btn-check"
+            name="has_referral"
+            id="has_referral"
+            autocomplete="off">
+        <label
+            class="btn btn-outline-primary btn-lg"
+            for="has_referral">
+            Weitervermittlung
+        </label>
+    </div>
+
+
+
+    <div
+        class="mb-3"
+        id="referralContainer"
+        style="display:none;">
+
+        <label
+            class="form-label">
+
+            Weitervermittlung an
+
+        </label>
+
+        <input
+            type="text"
+            class="form-control"
+            name="referral"
+            maxlength="255">
+
+    </div>
+
+
+
+
     <button type="submit" class="btn btn-primary btn-lg">
         Save
     </button>
@@ -209,6 +251,42 @@ document
 updateFollowUpVisibility();
 
 </script>
+
+
+
+<script>
+
+function updateReferralVisibility() {
+
+    const referral =
+        document.getElementById(
+            "has_referral"
+        );
+
+    const container =
+        document.getElementById(
+            "referralContainer"
+        );
+
+    container.style.display =
+        referral.checked
+            ? "block"
+            : "none";
+}
+
+document
+    .getElementById(
+        "has_referral"
+    )
+    .addEventListener(
+        "change",
+        updateReferralVisibility
+    );
+
+updateReferralVisibility();
+
+</script>
+
 
 
 
