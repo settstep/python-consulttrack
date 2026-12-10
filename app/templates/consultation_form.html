@@ -45,24 +45,19 @@
 
             {% for code, label in disability_types %}
 
-            <div class="form-check">
+            <input
+                type="checkbox"
+                class="btn-check"
+                name="disability_type"
+                value="{{ code }}"
+                id="{{ code }}"
+                autocomplete="off">
 
-                <input
-                    class="form-check-input"
-                    type="checkbox"
-                    name="disability_type"
-                    value="{{ code }}"
-                    id="{{ code }}"
-                >
-
-                <label
-                    class="form-check-label"
-                    for="{{ code }}"
-                >
-                    {{ code }} - {{ label }}
-                </label>
-
-            </div>
+            <label
+                class="btn btn-outline-primary btn-lg mb-2"
+                for="{{ code }}">
+                {{ code }} - {{ label }}
+            </label>
 
             {% endfor %}
 
