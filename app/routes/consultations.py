@@ -1,4 +1,9 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, request, redirect, url_for
+
+from app.extensions import db
+from app.models import Consultation, Advisor
+
+from datetime import datetime
 
 consultation_bp = Blueprint(
     "consultation",
@@ -9,6 +14,47 @@ consultation_bp = Blueprint(
 @consultation_bp.route("/consultations")
 def consultation_list():
 
+    consultations = Consultation.query.order_by(
+        Consultation.consultation_date.desc()
+    ).all()
+
     return render_template(
-        "consultations.html"
+        "consultations.html",
+        consultations=consultations
+    )
+
+
+@consultation_bp.route(
+    "/consultations/new",
+    methods=["GET", "POST"]
+)
+def consultation_new():
+
+    advisors = Advisor.query.filter_by(
+        active=True
+    ).order_by(
+        Advisor.name
+    ).all()
+
+    if request.method == "POST":
+
+        consultation = Consultation(
+            consultation_date=datetime.strptime(request.form["consultation_date"], "%Y-%m-%d").date(),
+            advisor_id=request.form["advisor_id"],
+            disability_type=request.form["disability_type"],
+            postal_code=request.form["postal_code"],
+            topic=request.form["topic"],
+            contact_type="personal"
+        )
+
+        db.session.add(consultation)
+        db.session.commit()
+
+        return redirect(
+            url_for("consultation.consultation_list")
+        )
+
+    return render_template(
+        "consultation_form.html",
+        advisors=advisors
     )

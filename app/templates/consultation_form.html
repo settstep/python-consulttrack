@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Add Consultation</h2>
+
+<form method="post">
+
+    <p>
+        <label>Date</label><br>
+        <input
+            type="date"
+            name="consultation_date"
+            required
+        >
+    </p>
+
+    <p>
+        <label>Advisor</label><br>
+        <select
+            name="advisor_id"
+            required
+        >
+            {% for advisor in advisors %}
+            <option value="{{ advisor.id }}">
+                {{ advisor.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <p>
+        <label>Disability Type</label><br>
+
+        <select
+            name="disability_type"
+            required
+        >
+            <option value="KB">KB</option>
+            <option value="GB">GB</option>
+            <option value="LB">LB</option>
+            <option value="MB">MB</option>
+            <option value="PB">PB</option>
+            <option value="SB">SB</option>
+        </select>
+    </p>
+
+    <p>
+        <label>Postal Code</label><br>
+        <input
+            type="text"
+            name="postal_code"
+            required
+        >
+    </p>
+
+    <p>
+        <label>Topic</label><br>
+        <textarea
+            name="topic"
+            rows="5"
+            cols="50"
+            required
+        ></textarea>
+    </p>
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>
+
+{% endblock %}

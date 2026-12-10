@@ -5,13 +5,33 @@
 <h2>Consultations</h2>
 
 <p>
-    No consultations yet.
-</p>
-
-<p>
     <a href="/consultations/new">
         Add Consultation
     </a>
 </p>
+
+<table border="1">
+
+    <tr>
+        <th>Date</th>
+        <th>Advisor</th>
+        <th>Type</th>
+        <th>PLZ</th>
+        <th>Topic</th>
+    </tr>
+
+    {% for consultation in consultations %}
+
+    <tr>
+        <td>{{ consultation.consultation_date }}</td>
+        <td>{{ consultation.advisor.initials }}</td>
+        <td>{{ consultation.disability_type }}</td>
+        <td>{{ consultation.postal_code }}</td>
+        <td>{{ consultation.topic }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
 
 {% endblock %}
