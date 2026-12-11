@@ -18,6 +18,7 @@
         <th>Date</th>
         <th>Advisor</th>
         <th>Type</th>
+        <th>GdB</th>
         <th>PLZ</th>
         <th>Topic</th>
         <th>Contact</th>
@@ -27,6 +28,7 @@
         <th>Relative</th>
         <th>Information</th>
         <th>Companion</th>
+        <th>RS</th>
     </tr>
 
     {% for consultation in consultations %}
@@ -35,6 +37,7 @@
         <td>{{ consultation.consultation_date }}</td>
         <td>{{ consultation.advisor.initials }}</td>
         <td>{{ consultation.disability_type }}</td>
+        <td>{{ consultation.gdb or "" }}</td>
         <td>{{ consultation.postal_code }}</td>
         <td>{{ consultation.topic }}</td>
         <td>{{ consultation.contact_type }}</td>
@@ -68,6 +71,7 @@
                 ❌
             {% endif %}
         </td>
+        <td>{{ consultation.rs or "" }}</td>
     </tr>
 
     {% endfor %}

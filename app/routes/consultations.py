@@ -51,8 +51,11 @@ def consultation_new():
         )
         relative_consultation = ("relative_consultation" in request.form)
         information_request = ("information_request" in request.form)
-        consultation_with_companion = ("consultation_with_companion" in request.form
-)
+        consultation_with_companion = ("consultation_with_companion" in request.form)
+        gdb = request.form.get("gdb")
+        gdb = int(gdb) if gdb else None
+        rs=request.form.get("rs"),
+        
         consultation = Consultation(
             consultation_date=datetime.strptime(request.form["consultation_date"], "%Y-%m-%d").date(),
             advisor_id=request.form["advisor_id"],
@@ -65,7 +68,9 @@ def consultation_new():
             referral=referral,
             relative_consultation=relative_consultation,
             information_request=information_request,
-            consultation_with_companion=consultation_with_companion
+            consultation_with_companion=consultation_with_companion,
+            gdb=gdb,
+            rs=rs
         )
 
         db.session.add(consultation)

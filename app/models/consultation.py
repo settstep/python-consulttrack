@@ -77,3 +77,8 @@ class Consultation(db.Model):
     rs = db.Column(
         db.String(100)
     )
+
+    gdb = db.Column(
+        db.Integer,
+        nullable=True
+    )
