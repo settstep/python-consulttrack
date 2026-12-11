@@ -11,3 +11,7 @@ SECRET_KEY = os.getenv(
     "SECRET_KEY",
     "dev-secret-key"
 )
+
+HOST = "0.0.0.0"
+PORT = 8087
+DEBUG = True
