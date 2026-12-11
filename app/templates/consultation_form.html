@@ -12,7 +12,7 @@
             type="date"
             name="consultation_date"
             class="form-control"
-            value="{{ today }}"
+            value="{{ consultation.consultation_date if consultation else today }}"
             required
         >
     </p>
@@ -25,7 +25,12 @@
             class="form-select"
         >
             {% for advisor in advisors %}
-            <option value="{{ advisor.id }}">
+            <option
+                value="{{ advisor.id }}"
+                {% if consultation and consultation.advisor_id == advisor.id %}
+                    selected
+                {% endif %}
+            >
                 {{ advisor.name }}
             </option>
             {% endfor %}
@@ -51,7 +56,11 @@
                 name="disability_type"
                 value="{{ code }}"
                 id="{{ code }}"
-                autocomplete="off">
+                autocomplete="off"
+                {% if code in selected_disabilities %}
+                    checked
+                {% endif %}
+            >
 
             <label
                 class="btn btn-outline-primary btn-lg mb-2"
@@ -76,6 +85,7 @@
             type="number"
             class="form-control"
             name="gdb"
+            value="{{ consultation.gdb if consultation else '' }}"
             min="0"
             max="100">
 
@@ -100,6 +110,9 @@
                 value="{{ value }}"
                 required
                 autocomplete="off"
+                {% if consultation and consultation.contact_type == value %}
+                checked
+                {% endif %}
             >
 
             <label
@@ -122,8 +135,11 @@
             class="btn-check"
             name="initial_consultation"
             id="initial_consultation"
-            checked
-            autocomplete="off">
+            autocomplete="off"
+            {% if consultation and consultation.initial_consultation %}
+                checked
+            {% endif %}
+        >
 
         <label
             class="btn btn-outline-success btn-lg"
@@ -153,7 +169,11 @@
             type="number"
             min="1"
             name="follow_up_number"
-            value="1"
+            value="{{
+                consultation.follow_up_number
+                if consultation
+                else 1
+            }}"
             class="form-control">
 
     </div>
@@ -166,6 +186,7 @@
             name="postal_code"
             required
             class="form-control"
+            value="{{ consultation.postal_code if consultation else '' }}"
         >
     </p>
 
@@ -177,7 +198,7 @@
             cols="50"
             required
             class="form-control"
-        ></textarea>
+        >{{ consultation.topic if consultation else '' }}</textarea>
     </p>
 
 
@@ -189,7 +210,11 @@
             class="btn-check"
             name="has_referral"
             id="has_referral"
-            autocomplete="off">
+            autocomplete="off"
+            {% if consultation and consultation.referral %}
+                checked
+            {% endif %}
+        >
         <label
             class="btn btn-outline-primary btn-lg"
             for="has_referral">
@@ -215,7 +240,13 @@
             type="text"
             class="form-control"
             name="referral"
-            maxlength="255">
+            maxlength="255"
+            value="{{
+                consultation.referral
+                if consultation and consultation.referral
+                else ''
+            }}"
+        >
 
     </div>
 
@@ -227,7 +258,11 @@
             class="btn-check"
             name="relative_consultation"
             id="relative_consultation"
-            autocomplete="off">
+            autocomplete="off"
+            {% if consultation and consultation.relative_consultation %}
+                checked
+            {% endif %}
+        >
 
         <label
             class="btn btn-outline-primary btn-lg"
@@ -248,7 +283,11 @@
             class="btn-check"
             name="information_request"
             id="information_request"
-            autocomplete="off">
+            autocomplete="off"
+            {% if consultation and consultation.information_request %}
+                checked
+            {% endif %}
+        >
 
         <label
             class="btn btn-outline-primary btn-lg"
@@ -268,7 +307,11 @@
             class="btn-check"
             name="consultation_with_companion"
             id="consultation_with_companion"
-            autocomplete="off">
+            autocomplete="off"
+            {% if consultation and consultation.consultation_with_companion %}
+                checked
+            {% endif %}
+        >
 
         <label
             class="btn btn-outline-primary btn-lg"
@@ -290,6 +333,7 @@
         <input
             type="text"
             class="form-control"
+            value="{{ consultation.rs if consultation else '' }}"
             name="rs">
 
     </div>

@@ -136,12 +136,22 @@ def consultation_edit(consultation_id):
             )
         )
 
+
+
+    selected_disabilities = []
+    if consultation.disability_type:
+        selected_disabilities = (
+            consultation.disability_type.split(",")
+        )
+
+
     return render_template(
         "consultation_form.html",
         consultation=consultation,
         advisors=advisors,
         disability_types=DISABILITY_TYPES,
-        contact_types=CONTACT_TYPES
+        contact_types=CONTACT_TYPES,
+        selected_disabilities=selected_disabilities
     )
 
 
