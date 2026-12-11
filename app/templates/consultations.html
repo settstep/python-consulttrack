@@ -15,6 +15,7 @@
 <table class="table table-striped">
 
     <tr>
+        <th>Actions</th>
         <th>Date</th>
         <th>Advisor</th>
         <th>Type</th>
@@ -34,6 +35,13 @@
     {% for consultation in consultations %}
 
     <tr>
+        <td>
+            <a
+                href="/consultations/{{ consultation.id }}/edit"
+                class="btn btn-warning btn-sm">
+                Edit
+            </a>
+        </td>
         <td>{{ consultation.consultation_date }}</td>
         <td>{{ consultation.advisor.initials }}</td>
         <td>{{ consultation.disability_type }}</td>

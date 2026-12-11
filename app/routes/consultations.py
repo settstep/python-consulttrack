@@ -5,6 +5,8 @@ from app.models import Consultation, Advisor
 
 from datetime import datetime
 
+from app.constants import (DISABILITY_TYPES, CONTACT_TYPES)
+
 consultation_bp = Blueprint(
     "consultation",
     __name__
@@ -54,7 +56,7 @@ def consultation_new():
         consultation_with_companion = ("consultation_with_companion" in request.form)
         gdb = request.form.get("gdb")
         gdb = int(gdb) if gdb else None
-        rs=request.form.get("rs"),
+        rs=request.form.get("rs")
         
         consultation = Consultation(
             consultation_date=datetime.strptime(request.form["consultation_date"], "%Y-%m-%d").date(),
@@ -87,3 +89,59 @@ def consultation_new():
         disability_types=DISABILITY_TYPES,
         contact_types=CONTACT_TYPES,
     )
+
+
+
+
+@consultation_bp.route(
+    "/consultations/<int:consultation_id>/edit",
+    methods=["GET", "POST"]
+)
+def consultation_edit(consultation_id):
+
+    consultation = Consultation.query.get_or_404(
+        consultation_id
+    )
+
+    advisors = Advisor.query.filter_by(
+        active=True
+    ).order_by(
+        Advisor.name
+    ).all()
+
+    if request.method == "POST":
+
+        consultation.consultation_date = datetime.strptime(
+            request.form["consultation_date"],
+            "%Y-%m-%d"
+        ).date()
+
+        consultation.advisor_id = request.form["advisor_id"]
+
+        consultation.postal_code = request.form["postal_code"]
+
+        consultation.gdb = (
+            int(request.form["gdb"])
+            if request.form["gdb"]
+            else None
+        )
+
+        consultation.topic = request.form["topic"]
+
+        db.session.commit()
+
+        return redirect(
+            url_for(
+                "consultation.consultation_list"
+            )
+        )
+
+    return render_template(
+        "consultation_form.html",
+        consultation=consultation,
+        advisors=advisors,
+        disability_types=DISABILITY_TYPES,
+        contact_types=CONTACT_TYPES
+    )
+
+
