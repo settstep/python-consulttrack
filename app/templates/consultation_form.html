@@ -93,7 +93,12 @@
     </div>
 
 
-    <div class="mb-3">
+    <div class="text-danger">
+        * Pflichtfeld
+    </div>
+    <div 
+        class="mb-3"
+        id="contactTypeContainer">
 
         <label class="form-label">
             Kontaktart
@@ -386,6 +391,64 @@ document
 
 updateFollowUpVisibility();
 
+
+
+const form = document.querySelector("form");
+form.addEventListener(
+    "submit",
+    function(event) {
+        console.log("SUBMIT");
+
+        let valid = true;
+        form
+            .querySelectorAll("[required]")
+            .forEach(field => {
+                field.classList.remove(
+                    "is-invalid"
+                );
+                if (!field.checkValidity()) {
+                    field.classList.add(
+                        "is-invalid"
+                    );
+                    valid = false;
+                }
+            });
+
+            const contactTypeContainer =
+                document.getElementById(
+                    "contactTypeContainer"
+                );
+            contactTypeContainer.classList.remove(
+                "invalid-group"
+            );
+            const contactSelected =
+                form.querySelector(
+                    'input[name="contact_type"]:checked'
+                );
+            if (!contactSelected) {
+                console.log("NO CONTACT TYPE");
+                contactTypeContainer.classList.add(
+                    "invalid-group"
+                );
+                valid = false;
+                contactTypeContainer.classList.add(
+                    "invalid-group"
+                );
+                const contactTypeError =
+                    document.getElementById(
+                        "contactTypeError"
+                    );
+                contactTypeError.style.display =
+                    "block";
+            }
+
+
+        if (!valid) {
+            event.preventDefault();
+        }
+    }
+);
+
 </script>
 
 
@@ -419,11 +482,29 @@ document
         updateReferralVisibility
     );
 
+    form.querySelectorAll("[required]").forEach(field => {
+        field.addEventListener("invalid", function() {
+            field.classList.add("is-invalid");
+        });
+        field.addEventListener("input", function() {
+            field.classList.remove("is-invalid");
+        });
+    });
+
 updateReferralVisibility();
 
 </script>
 
 
-
+<script>
+form.querySelectorAll("[required]").forEach(field => {
+    field.addEventListener("invalid", function() {
+        field.classList.add("is-invalid");
+    });
+    field.addEventListener("input", function() {
+        field.classList.remove("is-invalid");
+    });
+});
+</script>
 
 {% endblock %}
