@@ -15,3 +15,7 @@ CONTACT_TYPES = [
     ("email", "E-Mail"),
     ("sms", "SMS"),
 ]
+
+
+MIN_GDB = 20
+MAX_GDB = 100

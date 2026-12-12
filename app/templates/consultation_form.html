@@ -87,8 +87,8 @@
             class="form-control"
             name="gdb"
             value="{{ consultation.gdb if consultation else '' }}"
-            min="0"
-            max="100">
+            min="{{ min_gdb }}"
+            max="{{ max_gdb }}">
 
     </div>
 

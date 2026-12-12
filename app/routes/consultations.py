@@ -33,6 +33,7 @@ def consultation_list():
 def consultation_new():
     from datetime import date
     from app.constants import (DISABILITY_TYPES, CONTACT_TYPES)
+    from app.constants import (MIN_GDB, MAX_GDB)
 
     advisors = Advisor.query.filter_by(
         active=True
@@ -57,7 +58,15 @@ def consultation_new():
         gdb = request.form.get("gdb")
         gdb = int(gdb) if gdb else None
         rs=request.form.get("rs")
-        
+
+        # Ensure gdb is within the allowed range (MIN_GDB to MAX_GDB)
+        if gdb is not None:
+            if gdb < MIN_GDB:
+                gdb = MIN_GDB
+            if gdb > MAX_GDB:
+                gdb = MAX_GDB
+
+        # Create a new Consultation instance with the provided form data
         consultation = Consultation(
             consultation_date=datetime.strptime(request.form["consultation_date"], "%Y-%m-%d").date(),
             advisor_id=request.form["advisor_id"],
@@ -88,6 +97,8 @@ def consultation_new():
         today=date.today(),
         disability_types=DISABILITY_TYPES,
         contact_types=CONTACT_TYPES,
+        min_gdb=MIN_GDB,
+        max_gdb=MAX_GDB,
     )
 
 
@@ -98,6 +109,7 @@ def consultation_new():
     methods=["GET", "POST"]
 )
 def consultation_edit(consultation_id):
+    from app.constants import (MIN_GDB, MAX_GDB)
 
     consultation = Consultation.query.get_or_404(
         consultation_id
@@ -125,6 +137,13 @@ def consultation_edit(consultation_id):
             if request.form["gdb"]
             else None
         )
+        # Ensure gdb is within the allowed range (MIN_GDB to MAX_GDB)
+        if consultation.gdb is not None:
+            if consultation.gdb < MIN_GDB:
+                consultation.gdb = MIN_GDB
+            if consultation.gdb > MAX_GDB:
+                consultation.gdb = MAX_GDB
+
         consultation.topic = request.form["topic"]
         consultation.disability_type = ",".join(
             request.form.getlist("disability_type")
