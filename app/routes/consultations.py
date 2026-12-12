@@ -205,3 +205,22 @@ def consultation_edit(consultation_id):
     )
 
 
+@consultation_bp.route(
+    "/consultations/<int:consultation_id>/delete",
+    methods=["POST"]
+)
+def consultation_delete(consultation_id):
+    consultation = (
+        Consultation.query.get_or_404(
+            consultation_id
+        )
+    )
+    db.session.delete(
+        consultation
+    )
+    db.session.commit()
+    return redirect(
+        url_for(
+            "consultation.consultation_list"
+        )
+    )
