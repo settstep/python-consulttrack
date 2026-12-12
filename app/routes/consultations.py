@@ -125,8 +125,39 @@ def consultation_edit(consultation_id):
             if request.form["gdb"]
             else None
         )
-
         consultation.topic = request.form["topic"]
+        consultation.disability_type = ",".join(
+            request.form.getlist("disability_type")
+        )
+        consultation.contact_type = request.form["contact_type"]
+        consultation.initial_consultation = (
+            "initial_consultation" in request.form
+        )
+        consultation.follow_up_number = (
+            0
+            if consultation.initial_consultation
+            else int(
+                request.form.get(
+                    "follow_up_number",
+                    1
+                )
+            )
+        )
+        consultation.referral = (
+            request.form["referral"]
+            if "has_referral" in request.form
+            else None
+        )
+        consultation.relative_consultation = (
+            "relative_consultation" in request.form
+        )
+        consultation.information_request = (
+            "information_request" in request.form
+        )
+        consultation.consultation_with_companion = (
+            "consultation_with_companion" in request.form
+        )
+        consultation.rs = request.form.get("rs")
 
         db.session.commit()
 
