@@ -38,9 +38,28 @@
         <td>
             <a
                 href="/consultations/{{ consultation.id }}/edit"
-                class="btn btn-warning btn-sm">
-                Edit
+                class="btn btn-warning"
+                title="Bearbeiten">
+                <i class="bi bi-pencil"></i>
             </a>
+            <form
+                method="post"
+                action="/consultations/{{ consultation.id }}/delete"
+                style="display:inline;">
+
+                <button
+                    type="submit"
+                    class="btn btn-danger"
+                    onclick="return confirm(
+                        'Beratung wirklich löschen?'
+                    );">
+
+                    <i class="bi bi-trash"></i>
+
+                </button>
+
+            </form>
+
         </td>
         <td>{{ consultation.consultation_date }}</td>
         <td>{{ consultation.advisor.initials }}</td>
