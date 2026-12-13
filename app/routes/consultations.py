@@ -6,6 +6,7 @@ from app.models import Consultation, Advisor
 from datetime import datetime
 
 from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill
 from io import BytesIO
 
 from app.constants import (DISABILITY_TYPES, CONTACT_TYPES)
@@ -38,7 +39,39 @@ def consultation_export():
     ).all()
     workbook = Workbook()
     sheet = workbook.active
-    sheet.title = "Consultations"
+    # Get the first advisor to include in the title
+    advisor = Advisor.query.first()
+    # Get the first year of consultations if available, otherwise use the current year
+    year = consultations[0].consultation_date.year if consultations else datetime.now().year
+    # Define header styles for the Excel sheet
+    header_fill = PatternFill(
+        fill_type="solid",
+        fgColor="FFFF00"
+    )
+    header_font = Font(
+        name="Calibri",
+        bold=True,
+        size=16
+    )
+    # Apply header styles to the title cell
+    sheet["B1"] = (
+        f"Übersicht der Beratungen "
+        f"{advisor.name}, "
+        f"EUTB OAL "
+        f"{year}"
+    )
+    # Apply header styles to the first row (title row)
+    for col in range(1, 16):
+        cell = sheet.cell(
+            row=1,
+            column=col
+        )
+
+        cell.fill = header_fill
+        cell.font = header_font
+        
+    # Apply the header fill and font to the title cell
+    sheet.title = "EUTB OAL"
     sheet.append([
         "Date",
         "Advisor",
