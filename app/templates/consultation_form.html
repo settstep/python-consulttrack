@@ -114,19 +114,55 @@
     <hr class="section-divider">
 
     <div class="mb-3">
-
         <label class="form-label">
             GdB
         </label>
+        
 
         <input
-            type="number"
-            class="form-control"
+            type="radio"
+            class="btn-check"
             name="gdb"
-            value="{{ consultation.gdb if consultation else '' }}"
-            min="{{ min_gdb }}"
-            max="{{ max_gdb }}">
+            value=""
+            id="gdb_none"
 
+            {% if not consultation or not consultation.gdb %}
+                checked
+            {% endif %}
+        >
+
+        <label
+            class="btn btn-outline-primary btn-lg mb-2"
+            for="gdb_none">
+
+            Kein GdB
+
+        </label>
+
+
+
+        <br>
+        {% for value in gdb_values %}
+            <input
+                type="radio"
+                class="btn-check"
+                name="gdb"
+                value="{{ value }}"
+                id="gdb_{{ value }}"
+                autocomplete="off"
+
+                {% if consultation
+                    and consultation.gdb == value %}
+                    checked
+                {% endif %}
+            >
+            <label
+                class="btn btn-outline-primary btn-lg mb-2"
+                for="gdb_{{ value }}"
+            >
+                {{ value }}
+            </label>
+        {% endfor %}
     </div>
 
     <hr class="section-divider">

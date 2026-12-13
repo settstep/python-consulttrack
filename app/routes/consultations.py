@@ -129,7 +129,7 @@ def consultation_export():
 def consultation_new():
     from datetime import date
     from app.constants import (DISABILITY_TYPES, CONTACT_TYPES, MONTHS)
-    from app.constants import (MIN_GDB, MAX_GDB)
+    from app.constants import (MIN_GDB, MAX_GDB, GDB_STEP)
 
     today = date.today()
 
@@ -190,6 +190,15 @@ def consultation_new():
         )
 
     selected_disabilities = []
+
+    gdb_values = list(
+        range(
+            MIN_GDB,
+            MAX_GDB + 1,
+            GDB_STEP
+        )
+    )    
+
     return render_template(
         "consultation_form.html",
         advisors=advisors,
@@ -203,6 +212,7 @@ def consultation_new():
         current_year=today.year,
         selected_disabilities=selected_disabilities,
         consultation=None,
+        gdb_values=gdb_values
     )
 
 
@@ -213,7 +223,7 @@ def consultation_new():
     methods=["GET", "POST"]
 )
 def consultation_edit(consultation_id):
-    from app.constants import (MIN_GDB, MAX_GDB)
+    from app.constants import (MIN_GDB, MAX_GDB, GDB_STEP)
 
     consultation = Consultation.query.get_or_404(
         consultation_id
@@ -296,6 +306,14 @@ def consultation_edit(consultation_id):
     current_month = consultation.consultation_date.month
     current_year = consultation.consultation_date.year
 
+    gdb_values = list(
+        range(
+            MIN_GDB,
+            MAX_GDB + 1,
+            GDB_STEP
+        )
+    )
+
     return render_template(
         "consultation_form.html",
         consultation=consultation,
@@ -305,7 +323,8 @@ def consultation_edit(consultation_id):
         selected_disabilities=selected_disabilities,
         months=MONTHS,
         current_month=current_month,
-        current_year=current_year
+        current_year=current_year,
+        gdb_values=gdb_values
     )
 
 
