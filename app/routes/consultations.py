@@ -1,9 +1,12 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, send_file
 
 from app.extensions import db
 from app.models import Consultation, Advisor
 
 from datetime import datetime
+
+from openpyxl import Workbook
+from io import BytesIO
 
 from app.constants import (DISABILITY_TYPES, CONTACT_TYPES)
 
@@ -24,6 +27,66 @@ def consultation_list():
         "consultations.html",
         consultations=consultations
     )
+
+
+
+# Export consultations to an Excel file
+@consultation_bp.route("/consultations/export")
+def consultation_export():
+    consultations = Consultation.query.order_by(
+        Consultation.consultation_date
+    ).all()
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Consultations"
+    sheet.append([
+        "Date",
+        "Advisor",
+        "Disability Type",
+        "GdB",
+        "Postal Code",
+        "Topic",
+        "Contact Type",
+        "Initial Consultation",
+        "Follow-Up Number",
+        "Referral",
+        "Relative Consultation",
+        "Information Request",
+        "Consultation With Companion",
+        "RS"
+    ])
+    for consultation in consultations:
+        sheet.append([
+            consultation.consultation_date,
+            consultation.advisor.initials,
+            consultation.disability_type,
+            consultation.gdb,
+            consultation.postal_code,
+            consultation.topic,
+            consultation.contact_type,
+            consultation.initial_consultation,
+            consultation.follow_up_number,
+            consultation.referral,
+            consultation.relative_consultation,
+            consultation.information_request,
+            consultation.consultation_with_companion,
+            consultation.rs
+        ])
+    output = BytesIO()
+    workbook.save(output)
+    output.seek(0)
+    return send_file(
+        output,
+        as_attachment=True,
+        download_name="consultations.xlsx",
+        mimetype=(
+            "application/"
+            "vnd.openxmlformats-"
+            "officedocument."
+            "spreadsheetml.sheet"
+        )
+    )
+
 
 
 @consultation_bp.route(
