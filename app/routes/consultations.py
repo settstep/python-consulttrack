@@ -73,6 +73,7 @@ def consultation_export():
     # Apply the header fill and font to the title cell
     sheet.title = "EUTB OAL"
     sheet.append([
+        "Anzahl",
         "Date",
         "Advisor",
         "Disability Type",
@@ -88,8 +89,9 @@ def consultation_export():
         "Consultation With Companion",
         "RS"
     ])
-    for consultation in consultations:
+    for index, consultation in enumerate(consultations, start=1):
         sheet.append([
+            index,
             consultation.consultation_date,
             consultation.advisor.initials,
             consultation.disability_type,
