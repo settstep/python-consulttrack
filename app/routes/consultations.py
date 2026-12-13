@@ -140,7 +140,7 @@ def consultation_new():
     ).all()
 
     if request.method == "POST":
-        initial_consultation = "initial_consultation" in request.form
+        initial_consultation = (request.form["consultation_type"] == "initial")
         follow_up_number = (
             0
             if initial_consultation
@@ -202,6 +202,7 @@ def consultation_new():
         current_month=today.month,
         current_year=today.year,
         selected_disabilities=selected_disabilities,
+        consultation=None,
     )
 
 
@@ -249,9 +250,7 @@ def consultation_edit(consultation_id):
             request.form.getlist("disability_type")
         )
         consultation.contact_type = request.form["contact_type"]
-        consultation.initial_consultation = (
-            "initial_consultation" in request.form
-        )
+        initial_consultation = (request.form["consultation_type"] == "initial")
         consultation.follow_up_number = (
             0
             if consultation.initial_consultation

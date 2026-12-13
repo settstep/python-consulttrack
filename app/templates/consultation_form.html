@@ -166,42 +166,54 @@
 
 
     <div class="mb-3">
-
+        <label class="form-label">
+            Beratungsart
+        </label>
+        <br>
         <input
-            type="checkbox"
+            type="radio"
             class="btn-check"
-            name="initial_consultation"
-            id="initial_consultation"
+            name="consultation_type"
+            id="initial"
+            value="initial"
             autocomplete="off"
-            {% if consultation and consultation.initial_consultation %}
+
+            {% if consultation is none or consultation.initial_consultation %}
                 checked
             {% endif %}
         >
-
         <label
             class="btn btn-outline-success btn-lg"
-            for="initial_consultation">
-
+            for="initial">
             Erstberatung
-
         </label>
+        <input
+            type="radio"
+            class="btn-check"
+            name="consultation_type"
+            id="followup"
+            value="followup"
+            autocomplete="off"
 
+            {% if consultation and not consultation.initial_consultation %}
+                checked
+            {% endif %}
+        >
+        <label
+            class="btn btn-outline-success btn-lg"
+            for="followup">
+            Folgeberatung
+        </label>
     </div>
-
-
 
     <div
         class="mb-3"
         id="followUpContainer"
         style="display:none;">
-
         <label
             class="form-label">
-
             Nummer der Folgeberatung
-
         </label>
-
         <input
             type="number"
             min="1"
@@ -212,7 +224,6 @@
                 else 1
             }}"
             class="form-control">
-
     </div>
 
 
@@ -402,6 +413,10 @@
 <script>
 
 function updateFollowUpVisibility() {
+    const followup =
+        document.getElementById(
+            "followup"
+        );
     const initial =
         document.getElementById(
             "initial_consultation"
@@ -411,7 +426,7 @@ function updateFollowUpVisibility() {
             "followUpContainer"
         );
     container.style.display =
-        initial.checked
+        document.getElementById("followup").checked
             ? "none"
             : "block";
     // Toggle follow-up field visibility based on initial consultation checkbox
@@ -419,19 +434,25 @@ function updateFollowUpVisibility() {
         document.querySelector(
             'input[name="follow_up_number"]'
         );
-    if (initial.checked) {
-        container.style.display = "none";
-        followUpField.disabled = true;
-    } else {
+    if (followup.checked) {
         container.style.display = "block";
         followUpField.disabled = false;
+    } else {
+        container.style.display = "none";
+        followUpField.disabled = true;
     }
 }
 
 document
-    .getElementById(
-        "initial_consultation"
-    )
+    .getElementById("initial")
+    .addEventListener(
+        "change",
+        updateFollowUpVisibility
+    );
+
+
+document
+    .getElementById("followup")
     .addEventListener(
         "change",
         updateFollowUpVisibility
