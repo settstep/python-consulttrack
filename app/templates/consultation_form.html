@@ -229,13 +229,18 @@
 
     <p>
         <label>Topic</label><br>
-        <textarea
+        <input
+            type="text"
             name="topic"
-            rows="5"
-            cols="50"
+            list="topics"
             required
             class="form-control"
-        >{{ consultation.topic if consultation else '' }}</textarea>
+            value="{{ consultation.topic if consultation else '' }}">
+        <datalist id="topics">
+            {% for topic in topics %}
+                <option value="{{ topic }}">
+            {% endfor %}
+        </datalist>
     </p>
 
 
