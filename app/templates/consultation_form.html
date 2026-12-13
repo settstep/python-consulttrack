@@ -8,13 +8,44 @@
 
     <p>
         <label>Date</label><br>
-        <input
-            type="date"
-            name="consultation_date"
-            class="form-control"
-            value="{{ consultation.consultation_date if consultation else today }}"
-            required
-        >
+        <div class="mb-3">
+            <label class="form-label">
+                Monat
+            </label>
+            <br>
+            {% for value, label in months %}
+                <input
+                    type="radio"
+                    class="btn-check"
+                    name="month"
+                    id="month_{{ value }}"
+                    value="{{ value }}"
+                    autocomplete="off"
+
+                    {% if value == current_month %}
+                        checked
+                    {% endif %}
+                >
+                <label
+                    class="btn btn-outline-primary btn-lg mb-2"
+                    for="month_{{ value }}"
+                >
+                    {{ label }}
+                </label>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">
+                Jahr
+            </label>
+            <input
+                type="number"
+                class="form-control"
+                name="year"
+                value="{{ current_year }}"
+                required
+            >
+        </div>
     </p>
 
     <p>

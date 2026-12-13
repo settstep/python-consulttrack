@@ -9,7 +9,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from io import BytesIO
 
-from app.constants import (DISABILITY_TYPES, CONTACT_TYPES)
+from app.constants import (DISABILITY_TYPES, CONTACT_TYPES, MONTHS)
 
 consultation_bp = Blueprint(
     "consultation",
@@ -128,8 +128,10 @@ def consultation_export():
 )
 def consultation_new():
     from datetime import date
-    from app.constants import (DISABILITY_TYPES, CONTACT_TYPES)
+    from app.constants import (DISABILITY_TYPES, CONTACT_TYPES, MONTHS)
     from app.constants import (MIN_GDB, MAX_GDB)
+
+    today = date.today()
 
     advisors = Advisor.query.filter_by(
         active=True
@@ -164,7 +166,7 @@ def consultation_new():
 
         # Create a new Consultation instance with the provided form data
         consultation = Consultation(
-            consultation_date=datetime.strptime(request.form["consultation_date"], "%Y-%m-%d").date(),
+            consultation_date=date(int(request.form["year"]), int(request.form["month"]), 1),
             advisor_id=request.form["advisor_id"],
             disability_type=",".join(request.form.getlist("disability_type")),
             postal_code=request.form["postal_code"],
@@ -187,14 +189,19 @@ def consultation_new():
             url_for("consultation.consultation_list")
         )
 
+    selected_disabilities = []
     return render_template(
         "consultation_form.html",
         advisors=advisors,
-        today=date.today(),
+        today=today,
         disability_types=DISABILITY_TYPES,
         contact_types=CONTACT_TYPES,
         min_gdb=MIN_GDB,
         max_gdb=MAX_GDB,
+        months=MONTHS,
+        current_month=today.month,
+        current_year=today.year,
+        selected_disabilities=selected_disabilities,
     )
 
 
@@ -218,11 +225,8 @@ def consultation_edit(consultation_id):
     ).all()
 
     if request.method == "POST":
-
-        consultation.consultation_date = datetime.strptime(
-            request.form["consultation_date"],
-            "%Y-%m-%d"
-        ).date()
+        from datetime import date
+        consultation.consultation_date = date(int(request.form["year"]), int(request.form["month"]), 1)
 
         consultation.advisor_id = request.form["advisor_id"]
 
@@ -290,6 +294,8 @@ def consultation_edit(consultation_id):
             consultation.disability_type.split(",")
         )
 
+    current_month = consultation.consultation_date.month
+    current_year = consultation.consultation_date.year
 
     return render_template(
         "consultation_form.html",
@@ -297,7 +303,10 @@ def consultation_edit(consultation_id):
         advisors=advisors,
         disability_types=DISABILITY_TYPES,
         contact_types=CONTACT_TYPES,
-        selected_disabilities=selected_disabilities
+        selected_disabilities=selected_disabilities,
+        months=MONTHS,
+        current_month=current_month,
+        current_year=current_year
     )
 
 
