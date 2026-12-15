@@ -6,10 +6,10 @@ from app.models import Consultation, Advisor
 from datetime import datetime
 
 from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill
+from openpyxl.styles import Font, PatternFill, Alignment
 from io import BytesIO
 
-from app.constants import (DISABILITY_TYPES, CONTACT_TYPES, MONTHS)
+from app.constants import (CONTACT_TYPE_LABELS, DISABILITY_TYPES, CONTACT_TYPES, MONTHS)
 
 consultation_bp = Blueprint(
     "consultation",
@@ -29,7 +29,9 @@ def consultation_list():
         consultations=consultations
     )
 
-
+# Helper function to convert boolean values to "Ja" or "Nein"
+def yes_no(value):
+    return "Ja" if value else "Nein"
 
 # Export consultations to an Excel file
 @consultation_bp.route("/consultations/export")
@@ -71,42 +73,82 @@ def consultation_export():
         cell.font = header_font
         
     # Apply the header fill and font to the title cell
-    sheet.title = "EUTB OAL"
+    sheet.title = f"EUTB OAL {year}"
     sheet.append([
         "Anzahl",
-        "Date",
-        "Advisor",
-        "Disability Type",
-        "GdB",
-        "Postal Code",
-        "Topic",
-        "Contact Type",
-        "Initial Consultation",
-        "Follow-Up Number",
-        "Referral",
-        "Relative Consultation",
-        "Information Request",
-        "Consultation With Companion",
+        "Monat",
+        "BeraterIn",
+        "Behinderungsart (KB, GB, LB, MB, PB, SB)",
+        # "GdB",
+        "PLZ",
+        "Thema",
+        "Art des Kontakts",
+        "Erstberatung",
+        "Anzahl d. Folgeberatung",
+        "Weitervermittlung",
+        "",
+        "Angehörigenberatung",
+        "Informationsanfrage",
+        "RS mit Begleitung",
         "RS"
     ])
+
+    # Apply bold font to the header row
+    bold_font = Font(name="Calibri", bold=True)
+    for col in range(2, 17):
+        sheet.cell(
+            row=2,
+            column=col
+        ).font = bold_font
+
+    # Set column widths for better readability
+    sheet.column_dimensions["A"].width = 12 # 12 = 2,37 cm 
+    sheet.column_dimensions["B"].width = 12 # 12 = 2,37 cm
+    sheet.column_dimensions["C"].width = 12 # 12 = 2,37 cm
+    sheet.column_dimensions["D"].width = 17 # 17 = 3,35 cm
+    sheet.column_dimensions["E"].width = 15 # 15 = 2,96 cm
+    sheet.column_dimensions["F"].width = 39 # 39 = 7,67 cm
+    sheet.column_dimensions["G"].width = 17 # 17 = 3,35 cm
+    sheet.column_dimensions["H"].width = 14 # 14 = 2,76 cm
+    sheet.column_dimensions["I"].width = 16 # 16 = 3,14 cm
+    sheet.column_dimensions["J"].width = 19 # 19 = 3,73 cm
+    sheet.column_dimensions["K"].width = 12 # 12 = 2,37 cm
+    sheet.column_dimensions["L"].width = 23 # 23 = 4,52 cm
+    sheet.column_dimensions["M"].width = 21 # 21 = 4,13 cm
+    sheet.column_dimensions["N"].width = 19 # 19 = 3,73 cm
+    sheet.column_dimensions["O"].width = 12 # 12 = 2,37 cm
+
+    # Append each consultation to the Excel sheet
     for index, consultation in enumerate(consultations, start=1):
         sheet.append([
             index,
-            consultation.consultation_date,
+            consultation.consultation_date.month,
             consultation.advisor.initials,
             consultation.disability_type,
-            consultation.gdb,
+            # consultation.gdb,
             consultation.postal_code,
             consultation.topic,
-            consultation.contact_type,
-            consultation.initial_consultation,
+            CONTACT_TYPE_LABELS.get(consultation.contact_type, consultation.contact_type),
+            yes_no(consultation.initial_consultation),
             consultation.follow_up_number,
             consultation.referral,
-            consultation.relative_consultation,
-            consultation.information_request,
-            consultation.consultation_with_companion,
+            "",
+            yes_no(consultation.relative_consultation),
+            yes_no(consultation.information_request),
+            yes_no(consultation.consultation_with_companion),
             consultation.rs
         ])
+
+    # Apply text wrapping and top vertical alignment to all cells starting from row 2
+    for row in sheet.iter_rows(min_row=2):
+        for cell in row:
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+
+    # Apply text wrapping, top vertical alignment, and center horizontal alignment to columns K, L, M, N
+    for column in ["K", "L", "M", "N"]:
+        for cell in sheet[column]:
+            cell.alignment = Alignment(wrap_text=True, vertical="top", horizontal="center")
+
     output = BytesIO()
     workbook.save(output)
     output.seek(0)
@@ -149,7 +191,7 @@ def consultation_new():
             else int(request.form.get("follow_up_number", 1)))
         referral = (
             request.form["referral"]
-            if "has_referral" in request.form
+            if "has_referral" in ruequest.form
             else None
         )
         relative_consultation = ("relative_consultation" in request.form)
@@ -170,7 +212,7 @@ def consultation_new():
         consultation = Consultation(
             consultation_date=date(int(request.form["year"]), int(request.form["month"]), 1),
             advisor_id=request.form["advisor_id"],
-            disability_type=",".join(request.form.getlist("disability_type")),
+            disability_type=", ".join(request.form.getlist("disability_type")),
             postal_code=request.form["postal_code"],
             topic=request.form["topic"],
             contact_type=request.form["contact_type"],
@@ -258,7 +300,7 @@ def consultation_edit(consultation_id):
                 consultation.gdb = MAX_GDB
 
         consultation.topic = request.form["topic"]
-        consultation.disability_type = ",".join(
+        consultation.disability_type = ", ".join(
             request.form.getlist("disability_type")
         )
         consultation.contact_type = request.form["contact_type"]

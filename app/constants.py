@@ -16,6 +16,14 @@ CONTACT_TYPES = [
     ("sms", "SMS"),
 ]
 
+CONTACT_TYPE_LABELS = {
+    "personal": "Persönlich",
+    "telephone": "Telefonisch",
+    "online": "Online",
+    "email": "E-Mail",
+    "sms": "SMS",
+}
+
 
 MIN_GDB = 20
 MAX_GDB = 100
