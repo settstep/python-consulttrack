@@ -4,19 +4,36 @@
 
 <h2>Consultations</h2>
 
-<p>
+<div class="d-flex gap-2 align-items-center mb-3">
     <a
         href="/consultations/new"
         class="btn btn-success">
         Add Consultation
     </a>
 
+    {% if year and advisor_id %}
     <a
-        href="/consultations/export"
+        href="{{ url_for(
+            'consultation.consultation_export',
+            year=year,
+            advisor_id=advisor_id
+        ) }}"
         class="btn btn-primary">
         Export Excel
     </a>
-</p>
+    {% else %}
+    <div
+        class="p-3"
+        style="
+            background-color:#fff7b2;
+            border:2px solid black;
+            display:inline-block;
+        ">
+        Bitte Jahr und Berater auswählen,
+        um den Export zu aktivieren.
+    </div>
+    {% endif %}
+</div>
 
 
 <!-- Filter form for year and advisor selection -->

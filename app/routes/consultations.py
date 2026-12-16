@@ -87,9 +87,37 @@ def yes_no(value):
 # Export consultations to an Excel file
 @consultation_bp.route("/consultations/export")
 def consultation_export():
-    consultations = Consultation.query.order_by(
-        Consultation.consultation_date
-    ).all()
+    # Get the year and advisor_id from the request arguments
+    year = request.args.get("year", type=int)
+    advisor_id = request.args.get("advisor_id", type=int)
+
+    # Initialize the query for consultations
+    query = Consultation.query
+
+    # Filter consultations by year if provided
+    if year:
+        query = query.filter(
+            db.extract(
+                "year",
+                Consultation.consultation_date
+            ) == year
+        )
+    # Filter consultations by advisor_id if provided
+    if advisor_id:
+        query = query.filter(
+            Consultation.advisor_id
+            == advisor_id
+        )
+
+    # Execute the query and get the results
+    consultations = (
+        query
+        .order_by(
+            Consultation.consultation_date.desc()
+        )
+        .all()
+    )
+
     workbook = Workbook()
     sheet = workbook.active
     # Get the first advisor to include in the title
