@@ -18,6 +18,80 @@
     </a>
 </p>
 
+
+<!-- Filter form for year and advisor selection -->
+<form method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-3">
+            <label class="form-label">
+                Jahr
+            </label>
+            <select
+                name="year"
+                class="form-select">
+                <option value="">
+                    Alle Jahre
+                </option>
+                {% for year_value in years %}
+                <option
+                    value="{{ year_value }}"
+                    {% if year == year_value %}
+                        selected
+                    {% endif %}
+                >
+                    {{ year_value }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">
+                Berater
+            </label>
+            <select
+                name="advisor_id"
+                class="form-select">
+                <option value="">
+                    Alle Berater
+                </option>
+                {% for advisor in advisors %}
+                <option
+                    value="{{ advisor.id }}"
+                    {% if advisor_id == advisor.id %}
+                        selected
+                    {% endif %}
+                >
+                    {{ advisor.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button
+                type="submit"
+                class="btn btn-primary">
+                Filter
+            </button>
+        </div>
+    </div>
+</form>
+
+<!-- Display the total number of consultations -->
+<div
+    class="p-3 mb-3"
+    style="
+        background-color:#fff7b2;
+        border:2px solid black;
+    ">
+
+    Anzahl Beratungen:
+    <strong>
+        {{ consultation_count }}
+    </strong>
+
+</div>
+
+<!-- Consultation table -->
 <table class="table table-striped">
 
     <tr>

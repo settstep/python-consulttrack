@@ -17,21 +17,72 @@ consultation_bp = Blueprint(
 )
 
 
+
+
+# Consultation routes and export functionality
 @consultation_bp.route("/consultations")
 def consultation_list():
+    # Get the year and advisor_id from the request arguments
+    year = request.args.get("year", type=int)
+    advisor_id = request.args.get("advisor_id", type=int)
+    #print(f"year={year}, advisor_id={advisor_id}")
+    
+    # Initialize the query
+    query = Consultation.query
+    # Filter consultations by year if provided
+    if year:
+        query = query.filter(
+            db.extract(
+                "year",
+                Consultation.consultation_date
+            ) == year
+        )
+    # Filter consultations by advisor_id if provided
+    if advisor_id:
+        query = query.filter(
+            Consultation.advisor_id
+            == advisor_id
+        )
 
-    consultations = Consultation.query.order_by(
-        Consultation.consultation_date.desc()
-    ).all()
+    # Execute the query and get the results
+    consultations = (
+        query
+        .order_by(
+            Consultation.consultation_date.desc()
+        )
+        .all()
+    )
 
+    # Count the number of consultations
+    consultation_count = len(consultations)
+
+    # Get the list of active advisors and available years for filtering
+    advisors = Advisor.query.filter_by(active=True).order_by(Advisor.name).all()
+    years = sorted({
+        c.consultation_date.year
+        for c in Consultation.query.all()},
+        reverse=True
+        )
+    
     return render_template(
         "consultations.html",
-        consultations=consultations
+        consultations=consultations,
+        advisors=advisors,
+        years=years,
+        year=year,
+        advisor_id=advisor_id,
+        consultation_count=consultation_count
     )
+
+
+
 
 # Helper function to convert boolean values to "Ja" or "Nein"
 def yes_no(value):
     return "Ja" if value else "Nein"
+
+
+
 
 # Export consultations to an Excel file
 @consultation_bp.route("/consultations/export")
@@ -191,7 +242,7 @@ def consultation_new():
             else int(request.form.get("follow_up_number", 1)))
         referral = (
             request.form["referral"]
-            if "has_referral" in ruequest.form
+            if "has_referral" in request.form
             else None
         )
         relative_consultation = ("relative_consultation" in request.form)
