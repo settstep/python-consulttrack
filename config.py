@@ -1,4 +1,5 @@
 import os
+from datetime import timedelta
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
@@ -19,3 +20,5 @@ DEBUG = True
 BABEL_DEFAULT_LOCALE = "de"
 BABEL_DEFAULT_TIMEZONE = "Europe/Berlin"
 BABEL_TRANSLATION_DIRECTORIES = "translations"
+
+PERMANENT_SESSION_LIFETIME = timedelta(days=365)

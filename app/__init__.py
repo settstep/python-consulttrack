@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request, session
 from app.extensions import db, migrate, babel
 from app.version import VERSION
 from app.models import Advisor, Consultation
@@ -9,7 +9,15 @@ def create_app():
 
     db.init_app(app)
     migrate.init_app(app, db)
-    babel.init_app(app)
+    def get_locale():
+        language = request.args.get("language", "").lower()
+        if language in ("de", "en"):
+            session.permanent = True
+            session["language"] = language
+            return language
+        return session.get("language", "de")
+    
+    babel.init_app(app, locale_selector=get_locale)
 
     @app.context_processor
     def inject_version():
