@@ -15,3 +15,7 @@ SECRET_KEY = os.getenv(
 HOST = "0.0.0.0"
 PORT = 8087
 DEBUG = True
+
+BABEL_DEFAULT_LOCALE = "de"
+BABEL_DEFAULT_TIMEZONE = "Europe/Berlin"
+BABEL_TRANSLATION_DIRECTORIES = "translations"

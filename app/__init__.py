@@ -1,5 +1,5 @@
 from flask import Flask
-from app.extensions import db, migrate
+from app.extensions import db, migrate, babel
 from app.version import VERSION
 from app.models import Advisor, Consultation
 
@@ -9,6 +9,7 @@ def create_app():
 
     db.init_app(app)
     migrate.init_app(app, db)
+    babel.init_app(app)
 
     @app.context_processor
     def inject_version():
