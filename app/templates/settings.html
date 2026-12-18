@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ _("Settings") }}</h2>
+
+<hr class="section-divider">
+
+<h3>{{ _("Language") }}</h3>
+
+<form method="post">
+
+    <div class="mb-4">
+
+        <input
+            type="radio"
+            class="btn-check"
+            name="language"
+            id="language_de"
+            value="de"
+            autocomplete="off"
+            {% if current_language == "de" %}
+                checked
+            {% endif %}
+        >
+
+        <label
+            class="btn btn-outline-primary btn-lg"
+            for="language_de">
+            Deutsch
+        </label>
+
+        <input
+            type="radio"
+            class="btn-check"
+            name="language"
+            id="language_en"
+            value="en"
+            autocomplete="off"
+            {% if current_language == "en" %}
+                checked
+            {% endif %}
+        >
+
+        <label
+            class="btn btn-outline-primary btn-lg"
+            for="language_en">
+            English
+        </label>
+
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-success btn-lg">
+        {{ _("Save") }}
+    </button>
+
+</form>
+
+{% endblock %}

@@ -33,6 +33,9 @@ def create_app():
     from app.routes.consultations import consultation_bp
     app.register_blueprint(consultation_bp)
 
+    from app.routes.settings import settings_bp
+    app.register_blueprint(settings_bp)
+
     from app.models import Advisor, Consultation
 
     return app
