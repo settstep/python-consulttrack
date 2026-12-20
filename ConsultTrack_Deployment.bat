@@ -49,6 +49,22 @@ for %%F in (run.py config.py requirements.txt start_consulttrack.sh) do (
     )
 )
 
+
+rem Verify essential application files.
+echo.
+echo Checking deployment files...
+
+if not exist "%DEST%\app\__init__.py" goto :missing
+if not exist "%DEST%\app\version.py" goto :missing
+
+if not exist "%DEST%\app\routes\settings.py" goto :missing
+if not exist "%DEST%\app\templates\settings.html" goto :missing
+
+if not exist "%DEST%\app\translations\de\LC_MESSAGES\messages.mo" goto :missing
+
+echo All required files found.
+
+
 echo.
 echo DONE. Review these files in "%DEST%" before copying to NAS.
 echo NAS database, instance folder, venv, .env and logs were NOT copied.
@@ -57,4 +73,10 @@ exit /b 0
 
 :fail
 echo ERROR: At least one copy operation failed.
+exit /b 1
+
+
+:missing
+echo ERROR: Required deployment files are missing!
+echo Check source and destination directories.
 exit /b 1
