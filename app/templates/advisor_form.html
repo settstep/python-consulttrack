@@ -36,16 +36,59 @@
     </p>
 
     <p>
-        <label>
+        <div class="mb-3">
+
+            <label class="form-label">
+                {{ _("Status") }}
+            </label>
+
+            <br>
+
+            <!-- Active -->
             <input
-                type="checkbox"
+                type="radio"
+                class="btn-check"
                 name="active"
+                id="advisor_active"
+                value="true"
+                autocomplete="off"
+                required
                 {% if advisor is none or advisor.active %}
                     checked
                 {% endif %}
             >
-            {{ _("Active") }}
-        </label>
+
+            <label
+                class="btn btn-outline-primary btn-lg mb-2"
+                for="advisor_active">
+
+                {{ _("Active") }}
+
+            </label>
+
+            <!-- Inactive -->
+            <input
+                type="radio"
+                class="btn-check"
+                name="active"
+                id="advisor_inactive"
+                value="false"
+                autocomplete="off"
+                required
+                {% if advisor and not advisor.active %}
+                    checked
+                {% endif %}
+            >
+
+            <label
+                class="btn btn-outline-primary btn-lg mb-2"
+                for="advisor_inactive">
+
+                {{ _("Inactive") }}
+
+            </label>
+
+        </div>
     </p>
 
     <p>

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 13:57+0100\n"
+"POT-Creation-Date: 2026-12-20 14:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,17 +77,25 @@ msgstr ""
 msgid "Initials"
 msgstr ""
 
-#: app/templates/advisor_form.html:47 app/templates/advisors.html:21
+#: app/templates/advisor_form.html:42
+msgid "Status"
+msgstr ""
+
+#: app/templates/advisor_form.html:65 app/templates/advisors.html:21
 #: app/templates/advisors.html:33
 msgid "Active"
 msgstr ""
 
-#: app/templates/advisor_form.html:53 app/templates/consultation_form.html:446
+#: app/templates/advisor_form.html:87 app/templates/advisors.html:35
+msgid "Inactive"
+msgstr ""
+
+#: app/templates/advisor_form.html:96 app/templates/consultation_form.html:446
 #: app/templates/settings.html:56
 msgid "Save"
 msgstr ""
 
-#: app/templates/advisor_form.html:60 app/templates/consultation_form.html:453
+#: app/templates/advisor_form.html:103 app/templates/consultation_form.html:453
 msgid "Back"
 msgstr ""
 
@@ -101,10 +109,6 @@ msgstr ""
 
 #: app/templates/advisors.html:22 app/templates/consultations.html:114
 msgid "Actions"
-msgstr ""
-
-#: app/templates/advisors.html:35
-msgid "Inactive"
 msgstr ""
 
 #: app/templates/advisors.html:41 app/templates/consultations.html:139
