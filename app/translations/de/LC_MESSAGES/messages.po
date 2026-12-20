@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 13:51+0100\n"
+"POT-Creation-Date: 2026-12-20 13:57+0100\n"
 "PO-Revision-Date: 2026-12-17 13:53+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -17,6 +17,50 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#: app/constants.py:4
+msgid "Physical Disability"
+msgstr "Körperbehinderung"
+
+#: app/constants.py:5
+msgid "Intellectual Disability"
+msgstr "geistige Behinderung"
+
+#: app/constants.py:6
+msgid "Learning Disability"
+msgstr "Lernbehinderung"
+
+#: app/constants.py:7
+msgid "Multiple Disabilities"
+msgstr "Mehrfachbehinderung"
+
+#: app/constants.py:8
+msgid "Psychological Disability"
+msgstr "psychische Behinderung"
+
+#: app/constants.py:9
+msgid "Social Disability"
+msgstr "soziale Behinderung"
+
+#: app/constants.py:14
+msgid "In Person"
+msgstr "persönlich"
+
+#: app/constants.py:15
+msgid "Telephone"
+msgstr "telefonisch"
+
+#: app/constants.py:16
+msgid "Online"
+msgstr "online"
+
+#: app/constants.py:17
+msgid "Email"
+msgstr "E-Mail"
+
+#: app/constants.py:18
+msgid "SMS"
+msgstr "SMS"
 
 #: app/templates/advisor_form.html:7
 msgid "Edit Advisor"

@@ -1,19 +1,21 @@
+from flask_babel import lazy_gettext
+
 DISABILITY_TYPES = [
-    ("KB", "Körperbehinderung"),
-    ("GB", "Geistige Behinderung"),
-    ("LB", "Lernbehinderung"),
-    ("MB", "Mehrfachbehinderung"),
-    ("PB", "Psychische Behinderung"),
-    ("SB", "Soziale Behinderung"),
+    ("KB", lazy_gettext("Physical Disability")),
+    ("GB", lazy_gettext("Intellectual Disability")),
+    ("LB", lazy_gettext("Learning Disability")),
+    ("MB", lazy_gettext("Multiple Disabilities")),
+    ("PB", lazy_gettext("Psychological Disability")),
+    ("SB", lazy_gettext("Social Disability")),
 ]
 
 
 CONTACT_TYPES = [
-    ("personal", "Persönlich"),
-    ("telephone", "Telefonisch"),
-    ("online", "Online"),
-    ("email", "E-Mail"),
-    ("sms", "SMS"),
+    ("personal", lazy_gettext("In Person")),
+    ("telephone", lazy_gettext("Telephone")),
+    ("online", lazy_gettext("Online")),
+    ("email", lazy_gettext("Email")),
+    ("sms", lazy_gettext("SMS")),
 ]
 
 CONTACT_TYPE_LABELS = {

@@ -169,7 +169,12 @@
         <td>{{ consultation.gdb or "" }}</td>
         <td>{{ consultation.postal_code }}</td>
         <td>{{ consultation.topic }}</td>
-        <td>{{ consultation.contact_type }}</td>
+        <td>
+            {{ contact_type_labels.get(
+                consultation.contact_type,
+                consultation.contact_type
+            ) }}
+        </td>
         <td>
             {% if consultation.initial_consultation %}
                 ✅

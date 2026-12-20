@@ -63,6 +63,9 @@ def consultation_list():
         for c in Consultation.query.all()},
         reverse=True
         )
+
+    # Map stored contact type values to translated labels.
+    contact_type_labels = dict(CONTACT_TYPES)
     
     return render_template(
         "consultations.html",
@@ -71,7 +74,8 @@ def consultation_list():
         years=years,
         year=year,
         advisor_id=advisor_id,
-        consultation_count=consultation_count
+        consultation_count=consultation_count,
+        contact_type_labels=contact_type_labels
     )
 
 
