@@ -2,17 +2,23 @@
 
 {% block content %}
 
-<h2>Add Consultation</h2>
+<h2>
+    {% if consultation %}
+        {{ _("Edit Consultation") }}
+    {% else %}
+        {{ _("Add Consultation") }}
+    {% endif %}
+</h2>
 
 <hr class="section-divider">
 
 <form method="post">
 
     <p>
-        <label>Date</label><br>
+        <label>{{ _("Date") }}</label><br>
         <div class="mb-3">
             <label class="form-label">
-                Monat
+                {{ _("Month") }}
             </label>
             <br>
             {% for value, label in months %}
@@ -38,7 +44,7 @@
         </div>
         <div class="mb-3">
             <label class="form-label">
-                Jahr
+                {{ _("Year") }}
             </label>
             <input
                 type="number"
@@ -53,7 +59,7 @@
     <hr class="section-divider">
 
     <p>
-        <label>Advisor</label><br>
+        <label>{{ _("Advisor") }}</label><br>
         <select
             name="advisor_id"
             required
@@ -75,12 +81,10 @@
     <hr class="section-divider">
 
     <p>
-        <label>Disability Type</label><br>
-
         <div class="mb-3">
 
             <label class="form-label">
-                Behinderungsart
+                {{ _("Disability Type") }}
             </label>
 
             <br>
@@ -115,7 +119,7 @@
 
     <div class="mb-3">
         <label class="form-label">
-            GdB
+            {{ _("GdB") }}
         </label>
         
 
@@ -135,7 +139,7 @@
             class="btn btn-outline-primary btn-lg mb-2"
             for="gdb_none">
 
-            Kein GdB
+            {{ _("No GdB") }}
 
         </label>
 
@@ -168,14 +172,14 @@
     <hr class="section-divider">
 
     <div class="text-danger">
-        * Pflichtfeld
+        * {{ _("Required field") }}
     </div>
     <div 
         class="mb-3"
         id="contactTypeContainer">
 
         <label class="form-label">
-            Kontaktart
+            {{ _("Contact Type") }}
         </label>
 
         <br>
@@ -199,7 +203,8 @@
                 class="btn btn-outline-success btn-lg mb-2"
                 for="contact_{{ value }}"
             >
-                {{ label }}
+                {{ _(label) }}
+
             </label>
 
         {% endfor %}
@@ -210,7 +215,7 @@
 
     <div class="mb-3">
         <label class="form-label">
-            Beratungsart
+            {{ _("Consultation Type") }}
         </label>
         <br>
         <input
@@ -228,7 +233,7 @@
         <label
             class="btn btn-outline-success btn-lg"
             for="initial">
-            Erstberatung
+            {{ _("Initial Consultation") }}
         </label>
         <input
             type="radio"
@@ -245,7 +250,7 @@
         <label
             class="btn btn-outline-success btn-lg"
             for="followup">
-            Folgeberatung
+            {{ _("Follow-Up Consultation") }}
         </label>
     </div>
 
@@ -255,7 +260,7 @@
         style="display:none;">
         <label
             class="form-label">
-            Nummer der Folgeberatung
+            {{ _("Follow-Up Number") }}
         </label>
         <input
             type="number"
@@ -272,7 +277,7 @@
     <hr class="section-divider">
 
     <p>
-        <label>Postal Code</label><br>
+        <label>{{ _("Postal Code") }}</label><br>
         <input
             type="text"
             name="postal_code"
@@ -283,7 +288,7 @@
     </p>
 
     <p>
-        <label>Topic</label><br>
+        <label>{{ _("Topic") }}</label><br>
         <input
             type="text"
             name="topic"
@@ -315,7 +320,7 @@
         <label
             class="btn btn-outline-primary btn-lg"
             for="has_referral">
-            Weitervermittlung
+            {{ _("Referral") }}
         </label>
     </div>
 
@@ -329,7 +334,7 @@
         <label
             class="form-label">
 
-            Weitervermittlung an
+            {{ _("Referred to") }}
 
         </label>
 
@@ -365,7 +370,7 @@
             class="btn btn-outline-primary btn-lg"
             for="relative_consultation">
 
-            Angehörigenberatung
+            {{ _("Relative Consultation") }}
 
         </label>
 
@@ -390,7 +395,7 @@
             class="btn btn-outline-primary btn-lg"
             for="information_request">
 
-            Informationsanfrage
+            {{ _("Information Request") }}
 
         </label>
 
@@ -414,7 +419,7 @@
             class="btn btn-outline-primary btn-lg"
             for="consultation_with_companion">
 
-            RS mit Begleitung
+            {{ _("Consultation With Companion") }}
 
         </label>
     </div>
@@ -424,7 +429,7 @@
     <div class="mb-3">
 
         <label class="form-label">
-            RS
+            {{ _("RS") }}
         </label>
 
         <input
@@ -438,14 +443,14 @@
     <hr class="section-divider">
 
     <button type="submit" class="btn btn-primary btn-lg">
-        Save
+        {{ _("Save") }}
     </button>
 
     <p>
         <a
             href="/consultations"
             class="btn btn-secondary">
-            Back
+            {{ _("Back") }}
         </a>
     </p>
 
