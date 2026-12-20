@@ -2,24 +2,24 @@
 
 {% block content %}
 
-<h2>Advisors</h2>
+<h2>{{ _("Advisors") }}</h2>
 
 <p>
     <a
         href="/advisors/new"
         class="btn btn-primary">
-        Add Advisor
+        {{ _("Add Advisor") }}
     </a>
 </p>
 
 <table class="table table-hover">
 
     <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Initials</th>
-        <th>Active</th>
-        <th>Actions</th>
+        <th>{{ _("ID") }}</th>
+        <th>{{ _("Name") }}</th>
+        <th>{{ _("Initials") }}</th>
+        <th>{{ _("Active") }}</th>
+        <th>{{ _("Actions") }}</th>
     </tr>
 
     {% for advisor in advisors %}
@@ -30,15 +30,15 @@
         <td>{{ advisor.initials }}</td>
         <td>
             {% if advisor.active %}
-                ✅ Active
+                ✅ {{ _("Active") }}
             {% else %}
-                ❌ Inactive
+                ❌ {{ _("Inactive") }}
             {% endif %}
         </td>
         <td>
             <a href="/advisors/{{ advisor.id }}/edit"
                 class="btn btn-warning btn-sm">
-                Edit
+                {{ _("Edit") }}
             </a>
         </td>
     </tr>

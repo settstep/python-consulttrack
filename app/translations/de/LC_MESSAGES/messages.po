@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 12:52+0100\n"
+"POT-Creation-Date: 2026-12-18 13:02+0100\n"
 "PO-Revision-Date: 2026-12-17 13:53+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -18,13 +18,58 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
+#: app/templates/advisor_form.html:7
+msgid "Edit Advisor"
+msgstr "Berater bearbeiten"
+
+#: app/templates/advisor_form.html:9 app/templates/advisors.html:11
+msgid "Add Advisor"
+msgstr "Berater hinzufügen"
+
+#: app/templates/advisor_form.html:16 app/templates/advisors.html:19
+msgid "Name"
+msgstr "Name"
+
+#: app/templates/advisor_form.html:27 app/templates/advisors.html:20
+msgid "Initials"
+msgstr "Initialen"
+
+#: app/templates/advisor_form.html:47 app/templates/advisors.html:21
+#: app/templates/advisors.html:33
+msgid "Active"
+msgstr "aktiv"
+
+#: app/templates/advisor_form.html:53 app/templates/settings.html:56
+msgid "Save"
+msgstr "speichern"
+
+#: app/templates/advisor_form.html:60
+msgid "Back"
+msgstr "zurück"
+
+#: app/templates/advisors.html:5 app/templates/base.html:95
+msgid "Advisors"
+msgstr "Berater"
+
+#: app/templates/advisors.html:18
+msgid "ID"
+msgstr ""
+
+#: app/templates/advisors.html:22
+msgid "Actions"
+msgstr "Aktionen"
+
+#: app/templates/advisors.html:35
+msgid "Inactive"
+msgstr "inaktiv"
+
+#: app/templates/advisors.html:41
+msgid "Edit"
+msgstr "bearbeiten"
+
 #: app/templates/base.html:90
 msgid "Home"
 msgstr "Startseite"
-
-#: app/templates/base.html:95
-msgid "Advisors"
-msgstr "Berater"
 
 #: app/templates/base.html:100
 msgid "Consultations"
@@ -45,8 +90,4 @@ msgstr "Beratungen verwalten und Statistiken exportieren."
 #: app/templates/settings.html:9
 msgid "Language"
 msgstr "Sprache"
-
-#: app/templates/settings.html:56
-msgid "Save"
-msgstr "Speichern"
 

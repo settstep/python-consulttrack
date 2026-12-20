@@ -4,16 +4,16 @@
 
 <h2>
     {% if advisor %}
-        Edit Advisor
+        {{ _("Edit Advisor") }}
     {% else %}
-        Add Advisor
+        {{ _("Add Advisor") }}
     {% endif %}
 </h2>
 
 <form method="post">
 
     <p>
-        <label>Name</label><br>
+        <label>{{ _("Name") }}</label><br>
         <input
             type="text"
             name="name"
@@ -24,7 +24,7 @@
     </p>
 
     <p>
-        <label>Initials</label><br>
+        <label>{{ _("Initials") }}</label><br>
         <input
             type="text"
             name="initials"
@@ -44,20 +44,20 @@
                     checked
                 {% endif %}
             >
-            Active
+            {{ _("Active") }}
         </label>
     </p>
 
     <p>
         <button type="submit" class="btn btn-primary btn-lg">
-            Save
+            {{ _("Save") }}
         </button>
     </p>
 
     <p>
         <a href="/advisors"
             class="btn btn-secondary">
-            Back
+            {{ _("Back") }}
         </a>
     </p>
 </form>
