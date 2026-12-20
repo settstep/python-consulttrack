@@ -2,13 +2,13 @@
 
 {% block content %}
 
-<h2>Consultations</h2>
+<h2>{{ _("Consultations") }}</h2>
 
 <div class="d-flex gap-2 align-items-center mb-3">
     <a
         href="/consultations/new"
         class="btn btn-success">
-        Add Consultation
+        {{ _("Add Consultation") }}
     </a>
 
     {% if year and advisor_id %}
@@ -19,7 +19,7 @@
             advisor_id=advisor_id
         ) }}"
         class="btn btn-primary">
-        Export Excel
+        {{ _("Export Excel") }}
     </a>
     {% else %}
     <div
@@ -29,8 +29,7 @@
             border:2px solid black;
             display:inline-block;
         ">
-        Bitte Jahr und Berater auswählen,
-        um den Export zu aktivieren.
+        {{ _("Select a year and advisor to enable Excel export.") }}
     </div>
     {% endif %}
 </div>
@@ -41,13 +40,13 @@
     <div class="row">
         <div class="col-md-3">
             <label class="form-label">
-                Jahr
+                {{ _("Year") }}
             </label>
             <select
                 name="year"
                 class="form-select">
                 <option value="">
-                    Alle Jahre
+                    {{ _("All Years") }}
                 </option>
                 {% for year_value in years %}
                 <option
@@ -63,13 +62,13 @@
         </div>
         <div class="col-md-4">
             <label class="form-label">
-                Berater
+                {{ _("Advisor") }}
             </label>
             <select
                 name="advisor_id"
                 class="form-select">
                 <option value="">
-                    Alle Berater
+                    {{ _("All Advisors") }}
                 </option>
                 {% for advisor in advisors %}
                 <option
@@ -87,7 +86,7 @@
             <button
                 type="submit"
                 class="btn btn-primary">
-                Filter
+                {{ _("Filter") }}
             </button>
         </div>
     </div>
@@ -101,7 +100,7 @@
         border:2px solid black;
     ">
 
-    Anzahl Beratungen:
+    {{ _("Number of consultations") }}:
     <strong>
         {{ consultation_count }}
     </strong>
@@ -112,46 +111,52 @@
 <table class="table table-striped">
 
     <tr>
-        <th>Actions</th>
-        <th>Date</th>
-        <th>Advisor</th>
-        <th>Type</th>
-        <th>GdB</th>
-        <th>PLZ</th>
-        <th>Topic</th>
-        <th>Contact</th>
-        <th>Initial</th>
-        <th>Follow-Up</th>
-        <th>Referral</th>
-        <th>Relative</th>
-        <th>Information</th>
-        <th>Companion</th>
-        <th>RS</th>
+        <th>{{ _("Actions") }}</th>
+        <th>{{ _("Date") }}</th>
+        <th>{{ _("Advisor") }}</th>
+        <th>{{ _("Disability Type") }}</th>
+        <th>{{ _("GdB") }}</th>
+        <th>{{ _("Postal Code") }}</th>
+        <th>{{ _("Topic") }}</th>
+        <th>{{ _("Contact Type") }}</th>
+        <th>{{ _("Initial Consultation") }}</th>
+        <th>{{ _("Follow-Up Number") }}</th>
+        <th>{{ _("Referral") }}</th>
+        <th>{{ _("Relative Consultation") }}</th>
+        <th>{{ _("Information Request") }}</th>
+        <th>{{ _("Consultation With Companion") }}</th>
+        <th>{{ _("RS") }}</th>
     </tr>
 
     {% for consultation in consultations %}
 
     <tr>
         <td>
+            <!-- Edit consultation -->
             <a
-                href="/consultations/{{ consultation.id }}/edit"
+                 href="{{ url_for('consultation.consultation_edit', consultation_id=consultation.id) }}"
                 class="btn btn-warning"
-                title="Bearbeiten">
-                <i class="bi bi-pencil"></i>
+                aria-label="{{ _('Edit') }}"
+                title="{{ _('Edit') }}">
+                <i class="bi bi-pencil" aria-hidden="true"></i>
             </a>
+
+            <!-- Delete consultation -->
             <form
                 method="post"
-                action="/consultations/{{ consultation.id }}/delete"
+                action="{{ url_for('consultation.consultation_delete', consultation_id=consultation.id) }}"
                 style="display:inline;">
 
                 <button
                     type="submit"
                     class="btn btn-danger"
-                    onclick="return confirm(
-                        'Beratung wirklich löschen?'
-                    );">
+                    aria-label="{{ _('Delete') }}"
+                    title="{{ _('Delete') }}"
+                    onclick='return confirm(
+                        {{ _("Really delete this consultation?")|tojson }}
+                    );'>
 
-                    <i class="bi bi-trash"></i>
+                    <i class="bi bi-trash" aria-hidden="true"></i>
 
                 </button>
 

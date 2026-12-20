@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 13:02+0100\n"
+"POT-Creation-Date: 2026-12-20 13:33+0100\n"
 "PO-Revision-Date: 2026-12-17 13:53+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -55,7 +55,7 @@ msgstr "Berater"
 msgid "ID"
 msgstr ""
 
-#: app/templates/advisors.html:22
+#: app/templates/advisors.html:22 app/templates/consultations.html:114
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -63,7 +63,8 @@ msgstr "Aktionen"
 msgid "Inactive"
 msgstr "inaktiv"
 
-#: app/templates/advisors.html:41
+#: app/templates/advisors.html:41 app/templates/consultations.html:139
+#: app/templates/consultations.html:140
 msgid "Edit"
 msgstr "bearbeiten"
 
@@ -71,13 +72,109 @@ msgstr "bearbeiten"
 msgid "Home"
 msgstr "Startseite"
 
-#: app/templates/base.html:100
+#: app/templates/base.html:100 app/templates/consultations.html:5
 msgid "Consultations"
 msgstr "Beratungen"
 
 #: app/templates/base.html:106 app/templates/settings.html:5
 msgid "Settings"
 msgstr "Einstellungen"
+
+#: app/templates/consultations.html:11
+msgid "Add Consultation"
+msgstr "Neue Beratung"
+
+#: app/templates/consultations.html:22
+msgid "Export Excel"
+msgstr "Excel exportieren"
+
+#: app/templates/consultations.html:32
+msgid "Select a year and advisor to enable Excel export."
+msgstr "Bitte Jahr und Berater auswählen, um den Excel-Export zu aktivieren."
+
+#: app/templates/consultations.html:43
+msgid "Year"
+msgstr "Jahr"
+
+#: app/templates/consultations.html:49
+msgid "All Years"
+msgstr "Alle Jahre"
+
+#: app/templates/consultations.html:65 app/templates/consultations.html:116
+msgid "Advisor"
+msgstr "Berater"
+
+#: app/templates/consultations.html:71
+msgid "All Advisors"
+msgstr "Alle Berater"
+
+#: app/templates/consultations.html:89
+msgid "Filter"
+msgstr "Filtern"
+
+#: app/templates/consultations.html:103
+msgid "Number of consultations"
+msgstr "Anzahl Beratungen"
+
+#: app/templates/consultations.html:115
+msgid "Date"
+msgstr "Datum"
+
+#: app/templates/consultations.html:117
+msgid "Disability Type"
+msgstr "Behinderungsart"
+
+#: app/templates/consultations.html:118
+msgid "GdB"
+msgstr "GdB"
+
+#: app/templates/consultations.html:119
+msgid "Postal Code"
+msgstr "PLZ"
+
+#: app/templates/consultations.html:120
+msgid "Topic"
+msgstr "Thema"
+
+#: app/templates/consultations.html:121
+msgid "Contact Type"
+msgstr "Art des Kontakts"
+
+#: app/templates/consultations.html:122
+msgid "Initial Consultation"
+msgstr "Erstberatung"
+
+#: app/templates/consultations.html:123
+msgid "Follow-Up Number"
+msgstr "Anzahl d. Folgeberatung"
+
+#: app/templates/consultations.html:124
+msgid "Referral"
+msgstr "Weitervermittlung"
+
+#: app/templates/consultations.html:125
+msgid "Relative Consultation"
+msgstr "Angehörigenberatung"
+
+#: app/templates/consultations.html:126
+msgid "Information Request"
+msgstr "Informationsanfrage"
+
+#: app/templates/consultations.html:127
+msgid "Consultation With Companion"
+msgstr "RS mit Begleitung"
+
+#: app/templates/consultations.html:128
+msgid "RS"
+msgstr "RS"
+
+#: app/templates/consultations.html:153 app/templates/consultations.html:154
+msgid "Delete"
+msgstr "Löschen"
+
+#: app/templates/consultations.html:156
+msgid "Really delete this consultation?"
+msgstr "Beratung wirklich löschen?"
 
 #: app/templates/home.html:5
 msgid "Welcome to ConsultTrack"
