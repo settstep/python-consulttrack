@@ -10,6 +10,12 @@
 
 <form method="post">
 
+    <input
+        type="hidden"
+        name="action"
+        value="save_language"
+    >
+
     <div class="mb-4">
 
         <input
@@ -57,5 +63,50 @@
     </button>
 
 </form>
+
+
+
+
+<hr class="section-divider">
+
+<h3>{{ _("Organization") }}</h3>
+
+<form method="post">
+
+    <input
+        type="hidden"
+        name="action"
+        value="save_organization"
+    >
+
+    <div class="mb-3">
+
+        <label
+            for="organization_name"
+            class="form-label">
+            {{ _("Organization Name") }}
+        </label>
+
+        <input
+            type="text"
+            class="form-control"
+            id="organization_name"
+            name="organization_name"
+            value="{{ organization_name }}"
+            maxlength="200"
+            required
+        >
+
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-success btn-lg">
+        {{ _("Save Organization") }}
+    </button>
+
+</form>
+
+
 
 {% endblock %}

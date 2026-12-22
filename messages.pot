@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 14:31+0100\n"
+"POT-Creation-Date: 2026-12-22 06:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -274,5 +274,17 @@ msgstr ""
 
 #: app/templates/settings.html:9
 msgid "Language"
+msgstr ""
+
+#: app/templates/settings.html:66
+msgid "Organization"
+msgstr ""
+
+#: app/templates/settings.html:81
+msgid "Organization Name"
+msgstr ""
+
+#: app/templates/settings.html:99
+msgid "Save Organization"
 msgstr ""
 
