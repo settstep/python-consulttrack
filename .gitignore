@@ -17,3 +17,5 @@ exports/
 .pytest_cache/
 
 TODO/
+
+*.pid
