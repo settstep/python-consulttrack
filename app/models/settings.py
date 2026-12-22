@@ -17,8 +17,7 @@ class Settings(db.Model):
 
     organization_name = db.Column(
         db.String(200),
-        nullable=False,
-        default="EUTB OAL"
+        nullable=False
     )
 
     def __repr__(self):

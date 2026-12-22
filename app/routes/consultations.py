@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, send_file
+from flask import Blueprint, render_template, request, redirect, url_for, send_file, current_app
 
 from app.extensions import db
 from app.models import Consultation, Advisor, Settings
@@ -133,7 +133,7 @@ def consultation_export():
     organization_name = (
         app_settings.organization_name
         if app_settings
-        else "EUTB OAL"
+        else current_app.config["DEFAULT_ORGANIZATION_NAME"]
     )
 
     # Get the first advisor to include in the title

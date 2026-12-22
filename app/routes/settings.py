@@ -9,6 +9,7 @@ from flask import (
 
 from app.extensions import db
 from app.models import Settings
+from flask import current_app
 
 
 settings_bp = Blueprint("settings", __name__)
@@ -70,7 +71,8 @@ def settings():
     organization_name = (
         app_settings.organization_name
         if app_settings
-        else "EUTB OAL"
+        else current_app.config["DEFAULT_ORGANIZATION_NAME"]
+
     )
 
     return render_template(
