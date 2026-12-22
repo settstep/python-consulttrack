@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, send_file
 
 from app.extensions import db
-from app.models import Consultation, Advisor
+from app.models import Consultation, Advisor, Settings
 
 from datetime import datetime
 
@@ -124,6 +124,18 @@ def consultation_export():
 
     workbook = Workbook()
     sheet = workbook.active
+
+    # Load the configured organization name.
+    app_settings = db.session.execute(
+        db.select(Settings).order_by(Settings.id)
+    ).scalars().first()
+
+    organization_name = (
+        app_settings.organization_name
+        if app_settings
+        else "EUTB OAL"
+    )
+
     # Get the first advisor to include in the title
     advisor = Advisor.query.first()
     # Get the first year of consultations if available, otherwise use the current year
@@ -142,7 +154,7 @@ def consultation_export():
     sheet["B1"] = (
         f"Übersicht der Beratungen "
         f"{advisor.name}, "
-        f"EUTB OAL "
+        f"{organization_name} "
         f"{year}"
     )
     # Apply header styles to the first row (title row)
@@ -156,7 +168,16 @@ def consultation_export():
         cell.font = header_font
         
     # Apply the header fill and font to the title cell
-    sheet.title = f"EUTB OAL {year}"
+    # Create a valid Excel worksheet title.
+    invalid_chars = '[\]:*?/\\'
+
+    safe_organization_name = "".join(
+        "_" if char in invalid_chars else char
+        for char in organization_name
+    )
+
+    sheet.title = f"{safe_organization_name} {year}"[:31]
+
     sheet.append([
         "Anzahl",
         "Monat",

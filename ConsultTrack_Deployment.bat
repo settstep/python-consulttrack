@@ -39,7 +39,7 @@ if exist "%SOURCE%migrations\" (
 )
 
 rem Only server-relevant root files; do not stage laptop databases or venv.
-for %%F in (run.py config.py requirements.txt start_consulttrack.sh) do (
+for %%F in (run.py config.py requirements.txt start_consulttrack.sh stop_consulttrack.sh) do (
     if exist "%SOURCE%%%F" (
         copy /Y "%SOURCE%%%F" "%DEST%\%%F" >nul
         if errorlevel 1 goto :fail
