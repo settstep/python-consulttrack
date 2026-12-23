@@ -6,13 +6,68 @@ without stopping the running Flask application.
 """
 
 import sqlite3
-from datetime import datetime
+import re
+
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from app import create_app
 from app.extensions import db
 
 from contextlib import closing
+
+
+
+def cleanup_old_backups(backup_directory, retention_days):
+    """
+    Remove expired automatic backups.
+
+    Keep at least the two newest backups.
+    Ignore manually created backup files.
+    """
+
+    if retention_days < 1:
+        raise ValueError("Backup retention must be at least one day.")
+
+    cutoff = datetime.now() - timedelta(days=retention_days)
+
+    # Match only automatically generated ConsultTrack backups.
+    pattern = re.compile(
+        r"consulttrack_(\d{4}-\d{2}-\d{2}_"
+        r"\d{2}-\d{2}-\d{2}-\d{6})\.db"
+    )
+
+    backups = []
+
+    for backup_file in backup_directory.glob("consulttrack_*.db"):
+
+        if not backup_file.is_file() or backup_file.is_symlink():
+            continue
+
+        match = pattern.fullmatch(backup_file.name)
+
+        if not match:
+            continue
+
+        backup_date = datetime.strptime(
+            match.group(1),
+            "%Y-%m-%d_%H-%M-%S-%f"
+        )
+
+        backups.append((backup_date, backup_file))
+
+    # Sort newest first.
+    backups.sort(key=lambda item: item[0], reverse=True)
+
+    # Never delete the two newest automatic backups.
+    for backup_date, backup_file in backups[2:]:
+
+        if backup_date < cutoff:
+
+            backup_file.unlink()
+
+            print(f"Deleted expired backup: {backup_file.name}")
+
 
 
 def backup_database():
@@ -87,6 +142,11 @@ def backup_database():
 
             # Publish only successfully verified backups.
             temporary_path.replace(backup_path)
+            # Remove expired automatic backups.
+            cleanup_old_backups(
+                backup_directory,
+                app.config["BACKUP_RETENTION_DAYS"]
+            )
 
         except Exception:
             temporary_path.unlink(missing_ok=True)
