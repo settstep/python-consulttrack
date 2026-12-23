@@ -3,7 +3,7 @@
 # Stop ConsultTrack using its stored process ID.
 
 APP_DIR="/volume1/projects/consulttrack"
-RUN_SCRIPT="$APP_DIR/run.py"
+RUN_SCRIPT="$APP_DIR/serve.py"
 PID_FILE="$APP_DIR/consulttrack.pid"
 
 if [ ! -f "$PID_FILE" ]; then

@@ -4,7 +4,7 @@
 
 APP_DIR="/volume1/projects/consulttrack"
 PYTHON="$APP_DIR/venv/bin/python"
-RUN_SCRIPT="$APP_DIR/run.py"
+RUN_SCRIPT="$APP_DIR/serve.py"
 PID_FILE="$APP_DIR/consulttrack.pid"
 LOG_FILE="$APP_DIR/consulttrack.log"
 
