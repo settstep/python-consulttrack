@@ -105,6 +105,23 @@
                     class="btn btn-outline-primary">
                     {{ _("Settings") }}
                 </a>
+
+                {% if current_user.is_authenticated %}
+                    <span class="ms-3 me-2">
+                        {{ current_user.username }}
+                    </span>
+                    <form
+                        method="post"
+                        action="{{ url_for('auth.logout') }}"
+                        class="d-inline-block">
+                        <button
+                            type="submit"
+                            class="btn btn-outline-danger">
+                            <i class="bi bi-box-arrow-right"></i>
+                            {{ _("Logout") }}
+                        </button>
+                    </form>
+                {% endif %}
             </div>
 
             <hr>

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 06:58+0100\n"
+"POT-Creation-Date: 2026-12-23 13:20+0100\n"
 "PO-Revision-Date: 2026-12-17 13:53+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -92,7 +92,7 @@ msgid "Inactive"
 msgstr "inaktiv"
 
 #: app/templates/advisor_form.html:96 app/templates/consultation_form.html:446
-#: app/templates/settings.html:56
+#: app/templates/settings.html:62
 msgid "Save"
 msgstr "speichern"
 
@@ -128,6 +128,10 @@ msgstr "Beratungen"
 #: app/templates/base.html:106 app/templates/settings.html:5
 msgid "Settings"
 msgstr "Einstellungen"
+
+#: app/templates/base.html:121
+msgid "Logout"
+msgstr "Abmelden"
 
 #: app/templates/consultation_form.html:7
 msgid "Edit Consultation"
@@ -273,19 +277,31 @@ msgstr "Willkommen bei ConsultTrack"
 msgid "Consultation management and statistics export."
 msgstr "Beratungen verwalten und Statistiken exportieren."
 
+#: app/templates/login.html:5 app/templates/login.html:53
+msgid "Login"
+msgstr "Login"
+
+#: app/templates/login.html:18
+msgid "Username"
+msgstr "Benutzer"
+
+#: app/templates/login.html:35
+msgid "Password"
+msgstr "Passwort"
+
 #: app/templates/settings.html:9
 msgid "Language"
 msgstr "Sprache"
 
-#: app/templates/settings.html:66
+#: app/templates/settings.html:72
 msgid "Organization"
 msgstr "Organisation"
 
-#: app/templates/settings.html:81
+#: app/templates/settings.html:87
 msgid "Organization Name"
 msgstr "Name der Organisation"
 
-#: app/templates/settings.html:99
+#: app/templates/settings.html:105
 msgid "Save Organization"
 msgstr "Organisation speichern"
 

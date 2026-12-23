@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 06:58+0100\n"
+"POT-Creation-Date: 2026-12-23 13:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -91,7 +91,7 @@ msgid "Inactive"
 msgstr ""
 
 #: app/templates/advisor_form.html:96 app/templates/consultation_form.html:446
-#: app/templates/settings.html:56
+#: app/templates/settings.html:62
 msgid "Save"
 msgstr ""
 
@@ -126,6 +126,10 @@ msgstr ""
 
 #: app/templates/base.html:106 app/templates/settings.html:5
 msgid "Settings"
+msgstr ""
+
+#: app/templates/base.html:121
+msgid "Logout"
 msgstr ""
 
 #: app/templates/consultation_form.html:7
@@ -272,19 +276,31 @@ msgstr ""
 msgid "Consultation management and statistics export."
 msgstr ""
 
+#: app/templates/login.html:5 app/templates/login.html:53
+msgid "Login"
+msgstr ""
+
+#: app/templates/login.html:18
+msgid "Username"
+msgstr ""
+
+#: app/templates/login.html:35
+msgid "Password"
+msgstr ""
+
 #: app/templates/settings.html:9
 msgid "Language"
 msgstr ""
 
-#: app/templates/settings.html:66
+#: app/templates/settings.html:72
 msgid "Organization"
 msgstr ""
 
-#: app/templates/settings.html:81
+#: app/templates/settings.html:87
 msgid "Organization Name"
 msgstr ""
 
-#: app/templates/settings.html:99
+#: app/templates/settings.html:105
 msgid "Save Organization"
 msgstr ""
 
