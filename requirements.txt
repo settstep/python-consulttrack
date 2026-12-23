@@ -5,3 +5,4 @@ Flask-Babel
 openpyxl
 python-dotenv
 waitress
+Flask-Login
