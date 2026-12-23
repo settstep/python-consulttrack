@@ -9,6 +9,12 @@
 <h3>{{ _("Language") }}</h3>
 
 <form method="post">
+    <!-- CSRF Token -->
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+    >
 
     <input
         type="hidden"
@@ -72,7 +78,13 @@
 <h3>{{ _("Organization") }}</h3>
 
 <form method="post">
-
+    <!-- CSRF Token -->
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+    >
+    
     <input
         type="hidden"
         name="action"

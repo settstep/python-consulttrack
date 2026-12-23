@@ -11,7 +11,13 @@
 </h2>
 
 <form method="post">
-
+    <!-- CSRF Token -->
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+    >
+    
     <p>
         <label>{{ _("Name") }}</label><br>
         <input

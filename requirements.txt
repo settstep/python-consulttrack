@@ -6,3 +6,4 @@ openpyxl
 python-dotenv
 waitress
 Flask-Login
+Flask-WTF

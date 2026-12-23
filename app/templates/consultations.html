@@ -147,6 +147,13 @@
                 action="{{ url_for('consultation.consultation_delete', consultation_id=consultation.id) }}"
                 style="display:inline;">
 
+                <!-- CSRF Token -->
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
                 <button
                     type="submit"
                     class="btn btn-danger"

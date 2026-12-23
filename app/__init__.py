@@ -1,5 +1,5 @@
 from flask import Flask, request, session
-from app.extensions import db, migrate, babel, login_manager
+from app.extensions import db, migrate, babel, login_manager, csrf
 from app.version import VERSION
 from app.models import Advisor, Consultation
 
@@ -15,6 +15,7 @@ def create_app():
     migrate.init_app(app, db)
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"
+    csrf.init_app(app)
     # Load the current user from the database.
     @login_manager.user_loader
     def load_user(user_id):
