@@ -89,11 +89,19 @@ def backup_database():
                 f"Database not found: {database_path}"
             )
 
-        # Store backups outside the project directory.
-        backup_directory = (
-            database_path.parent.parent
-            / "consulttrack-backups"
+        # Get the configured backup directory.
+        configured_directory = app.config.get(
+            "BACKUP_DIRECTORY"
         )
+
+        if configured_directory:
+            backup_directory = Path(configured_directory)
+        else:
+            # Default location next to the application directory.
+            backup_directory = (
+                database_path.parent.parent
+                / "consulttrack-backups"
+            )
 
         backup_directory.mkdir(
             parents=True,
