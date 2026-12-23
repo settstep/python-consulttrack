@@ -1,5 +1,5 @@
 from flask import Flask, request, session
-from app.extensions import db, migrate, babel
+from app.extensions import db, migrate, babel, login_manager
 from app.version import VERSION
 from app.models import Advisor, Consultation
 
@@ -9,6 +9,16 @@ def create_app():
 
     db.init_app(app)
     migrate.init_app(app, db)
+    login_manager.init_app(app)
+    # Load the current user from the database.
+    @login_manager.user_loader
+    def load_user(user_id):
+        from app.models import User
+        try:
+            return db.session.get(User, int(user_id))
+        except (ValueError, TypeError):
+            return None
+        
     def get_locale():
         language = request.args.get("language", "").lower()
         if language in ("de", "en"):
