@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, send_file, current_app
+from flask import Blueprint, render_template, request, redirect, url_for, send_file, current_app, session
 
 from app.extensions import db
 from app.models import Consultation, Advisor, Settings
@@ -22,9 +22,26 @@ consultation_bp = Blueprint(
 # Consultation routes and export functionality
 @consultation_bp.route("/consultations")
 def consultation_list():
-    # Get the year and advisor_id from the request arguments
-    year = request.args.get("year", type=int)
-    advisor_id = request.args.get("advisor_id", type=int)
+    # Load or update the selected year.
+    if "year" in request.args:
+        year = request.args.get("year", type=int)
+        if year is not None:
+            session["consultation_year"] = year
+        else:
+            session.pop("consultation_year", None)
+    else:
+        year = session.get("consultation_year")
+
+    # Load or update the selected advisor.
+    if "advisor_id" in request.args:
+        advisor_id = request.args.get("advisor_id", type=int)
+        if advisor_id is not None:
+            session["consultation_advisor_id"] = advisor_id
+        else:
+            session.pop("consultation_advisor_id", None)
+    else:
+        advisor_id = session.get("consultation_advisor_id")
+
     #print(f"year={year}, advisor_id={advisor_id}")
     
     # Initialize the query
