@@ -11,6 +11,8 @@ from io import BytesIO
 
 from app.constants import (CONTACT_TYPE_LABELS, DISABILITY_TYPES, CONTACT_TYPES, MONTHS)
 
+from flask_login import login_required
+
 consultation_bp = Blueprint(
     "consultation",
     __name__
@@ -21,6 +23,7 @@ consultation_bp = Blueprint(
 
 # Consultation routes and export functionality
 @consultation_bp.route("/consultations")
+@login_required
 def consultation_list():
     # Load or update the selected year.
     if "year" in request.args:
@@ -107,6 +110,7 @@ def yes_no(value):
 
 # Export consultations to an Excel file
 @consultation_bp.route("/consultations/export")
+@login_required
 def consultation_export():
     # Get the year and advisor_id from the request arguments
     year = request.args.get("year", type=int)
@@ -291,6 +295,7 @@ def consultation_export():
     "/consultations/new",
     methods=["GET", "POST"]
 )
+@login_required
 def consultation_new():
     from datetime import date
     from app.constants import (DISABILITY_TYPES, CONTACT_TYPES, MONTHS)
@@ -387,6 +392,7 @@ def consultation_new():
     "/consultations/<int:consultation_id>/edit",
     methods=["GET", "POST"]
 )
+@login_required
 def consultation_edit(consultation_id):
     from app.constants import (MIN_GDB, MAX_GDB, GDB_STEP)
 
@@ -497,6 +503,7 @@ def consultation_edit(consultation_id):
     "/consultations/<int:consultation_id>/delete",
     methods=["POST"]
 )
+@login_required
 def consultation_delete(consultation_id):
     consultation = (
         Consultation.query.get_or_404(

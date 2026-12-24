@@ -10,12 +10,14 @@ from flask import (
 from app.extensions import db
 from app.models import Settings
 from flask import current_app
+from flask_login import login_required
 
 
 settings_bp = Blueprint("settings", __name__)
 
 
 @settings_bp.route("/settings", methods=["GET", "POST"])
+@login_required
 def settings():
     """
     Display and update application settings.
