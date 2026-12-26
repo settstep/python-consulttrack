@@ -8,9 +8,6 @@ def create_app():
     app = Flask(__name__)
     app.config.from_object("config")
 
-    from app.routes.auth import auth_bp
-    app.register_blueprint(auth_bp)
-
     db.init_app(app)
     migrate.init_app(app, db)
     login_manager.init_app(app)
@@ -51,6 +48,12 @@ def create_app():
 
     from app.routes.settings import settings_bp
     app.register_blueprint(settings_bp)
+
+    from app.routes.auth import auth_bp
+    app.register_blueprint(auth_bp)
+
+    from app.routes.account import account_bp
+    app.register_blueprint(account_bp)  
 
     from app.models import Advisor, Consultation
 

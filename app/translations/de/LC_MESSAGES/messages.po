@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 13:20+0100\n"
+"POT-Creation-Date: 2026-12-26 15:00+0100\n"
 "PO-Revision-Date: 2026-12-17 13:53+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -70,33 +70,34 @@ msgstr "Berater bearbeiten"
 msgid "Add Advisor"
 msgstr "Berater hinzufügen"
 
-#: app/templates/advisor_form.html:16 app/templates/advisors.html:19
+#: app/templates/advisor_form.html:22 app/templates/advisors.html:19
 msgid "Name"
 msgstr "Name"
 
-#: app/templates/advisor_form.html:27 app/templates/advisors.html:20
+#: app/templates/advisor_form.html:33 app/templates/advisors.html:20
 msgid "Initials"
 msgstr "Initialen"
 
-#: app/templates/advisor_form.html:42
+#: app/templates/advisor_form.html:48
 msgid "Status"
 msgstr "Status"
 
-#: app/templates/advisor_form.html:65 app/templates/advisors.html:21
+#: app/templates/advisor_form.html:71 app/templates/advisors.html:21
 #: app/templates/advisors.html:33
 msgid "Active"
 msgstr "aktiv"
 
-#: app/templates/advisor_form.html:87 app/templates/advisors.html:35
+#: app/templates/advisor_form.html:93 app/templates/advisors.html:35
 msgid "Inactive"
 msgstr "inaktiv"
 
-#: app/templates/advisor_form.html:96 app/templates/consultation_form.html:446
-#: app/templates/settings.html:62
+#: app/templates/advisor_form.html:102 app/templates/consultation_form.html:452
+#: app/templates/settings.html:68
 msgid "Save"
 msgstr "speichern"
 
-#: app/templates/advisor_form.html:103 app/templates/consultation_form.html:453
+#: app/templates/advisor_form.html:109 app/templates/change_password.html:109
+#: app/templates/consultation_form.html:459
 msgid "Back"
 msgstr "zurück"
 
@@ -129,9 +130,30 @@ msgstr "Beratungen"
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: app/templates/base.html:121
+#: app/templates/base.html:129
 msgid "Logout"
 msgstr "Abmelden"
+
+#: app/templates/change_password.html:5 app/templates/change_password.html:103
+#: app/templates/settings.html:137
+msgid "Change Password"
+msgstr "Passwort ändern"
+
+#: app/templates/change_password.html:37
+msgid "Current Password"
+msgstr "aktuelles Passwort"
+
+#: app/templates/change_password.html:57
+msgid "New Password"
+msgstr "neues Passwort"
+
+#: app/templates/change_password.html:78
+msgid "Confirm New Password"
+msgstr "neues Passwort bestätigen"
+
+#: app/templates/change_password.html:94
+msgid "Password must contain at least 12 characters."
+msgstr "Passwort muss mindestens 12 Zeichen lang sein."
 
 #: app/templates/consultation_form.html:7
 msgid "Edit Consultation"
@@ -141,98 +163,98 @@ msgstr "Beratung bearbeiten"
 msgid "Add Consultation"
 msgstr "Neue Beratung"
 
-#: app/templates/consultation_form.html:18 app/templates/consultations.html:115
+#: app/templates/consultation_form.html:24 app/templates/consultations.html:115
 msgid "Date"
 msgstr "Datum"
 
-#: app/templates/consultation_form.html:21
+#: app/templates/consultation_form.html:27
 msgid "Month"
 msgstr "Monat"
 
-#: app/templates/consultation_form.html:47 app/templates/consultations.html:43
+#: app/templates/consultation_form.html:53 app/templates/consultations.html:43
 msgid "Year"
 msgstr "Jahr"
 
-#: app/templates/consultation_form.html:62 app/templates/consultations.html:65
+#: app/templates/consultation_form.html:68 app/templates/consultations.html:65
 #: app/templates/consultations.html:116
 msgid "Advisor"
 msgstr "Berater"
 
-#: app/templates/consultation_form.html:87 app/templates/consultations.html:117
+#: app/templates/consultation_form.html:93 app/templates/consultations.html:117
 msgid "Disability Type"
 msgstr "Behinderungsart"
 
-#: app/templates/consultation_form.html:122
+#: app/templates/consultation_form.html:128
 #: app/templates/consultations.html:118
 msgid "GdB"
 msgstr "GdB"
 
-#: app/templates/consultation_form.html:142
+#: app/templates/consultation_form.html:148
 msgid "No GdB"
 msgstr "kein GdB"
 
-#: app/templates/consultation_form.html:175
+#: app/templates/consultation_form.html:181
 msgid "Required field"
 msgstr "Pflichtfeld"
 
-#: app/templates/consultation_form.html:182
+#: app/templates/consultation_form.html:188
 #: app/templates/consultations.html:121
 msgid "Contact Type"
 msgstr "Art des Kontakts"
 
-#: app/templates/consultation_form.html:218
+#: app/templates/consultation_form.html:224
 msgid "Consultation Type"
 msgstr "Beratungsart"
 
-#: app/templates/consultation_form.html:236
+#: app/templates/consultation_form.html:242
 #: app/templates/consultations.html:122
 msgid "Initial Consultation"
 msgstr "Erstberatung"
 
-#: app/templates/consultation_form.html:253
+#: app/templates/consultation_form.html:259
 msgid "Follow-Up Consultation"
 msgstr "Folgeberatung"
 
-#: app/templates/consultation_form.html:263
+#: app/templates/consultation_form.html:269
 #: app/templates/consultations.html:123
 msgid "Follow-Up Number"
 msgstr "Nummer der Folgeberatung"
 
-#: app/templates/consultation_form.html:280
+#: app/templates/consultation_form.html:286
 #: app/templates/consultations.html:119
 msgid "Postal Code"
 msgstr "PLZ"
 
-#: app/templates/consultation_form.html:291
+#: app/templates/consultation_form.html:297
 #: app/templates/consultations.html:120
 msgid "Topic"
 msgstr "Thema"
 
-#: app/templates/consultation_form.html:323
+#: app/templates/consultation_form.html:329
 #: app/templates/consultations.html:124
 msgid "Referral"
 msgstr "Weitervermittlung"
 
-#: app/templates/consultation_form.html:337
+#: app/templates/consultation_form.html:343
 msgid "Referred to"
 msgstr "Weitervermittlung an"
 
-#: app/templates/consultation_form.html:373
+#: app/templates/consultation_form.html:379
 #: app/templates/consultations.html:125
 msgid "Relative Consultation"
 msgstr "Angehörigenberatung"
 
-#: app/templates/consultation_form.html:398
+#: app/templates/consultation_form.html:404
 #: app/templates/consultations.html:126
 msgid "Information Request"
 msgstr "Informationsanfrage"
 
-#: app/templates/consultation_form.html:422
+#: app/templates/consultation_form.html:428
 #: app/templates/consultations.html:127
 msgid "Consultation With Companion"
 msgstr "RS mit Begleitung"
 
-#: app/templates/consultation_form.html:432
+#: app/templates/consultation_form.html:438
 #: app/templates/consultations.html:128
 msgid "RS"
 msgstr "RS"
@@ -261,11 +283,11 @@ msgstr "Filtern"
 msgid "Number of consultations"
 msgstr "Anzahl Beratungen"
 
-#: app/templates/consultations.html:153 app/templates/consultations.html:154
+#: app/templates/consultations.html:160 app/templates/consultations.html:161
 msgid "Delete"
 msgstr "Löschen"
 
-#: app/templates/consultations.html:156
+#: app/templates/consultations.html:163
 msgid "Really delete this consultation?"
 msgstr "Beratung wirklich löschen?"
 
@@ -277,15 +299,15 @@ msgstr "Willkommen bei ConsultTrack"
 msgid "Consultation management and statistics export."
 msgstr "Beratungen verwalten und Statistiken exportieren."
 
-#: app/templates/login.html:5 app/templates/login.html:53
+#: app/templates/login.html:5 app/templates/login.html:59
 msgid "Login"
 msgstr "Login"
 
-#: app/templates/login.html:18
+#: app/templates/login.html:24
 msgid "Username"
 msgstr "Benutzer"
 
-#: app/templates/login.html:35
+#: app/templates/login.html:41
 msgid "Password"
 msgstr "Passwort"
 
@@ -293,15 +315,23 @@ msgstr "Passwort"
 msgid "Language"
 msgstr "Sprache"
 
-#: app/templates/settings.html:72
+#: app/templates/settings.html:78
 msgid "Organization"
 msgstr "Organisation"
 
-#: app/templates/settings.html:87
+#: app/templates/settings.html:99
 msgid "Organization Name"
 msgstr "Name der Organisation"
 
-#: app/templates/settings.html:105
+#: app/templates/settings.html:117
 msgid "Save Organization"
 msgstr "Organisation speichern"
+
+#: app/templates/settings.html:127
+msgid "Account"
+msgstr "Benutzerkonto"
+
+#: app/templates/settings.html:130
+msgid "Manage your account settings."
+msgstr "Benutzerkonto bearbeiten"
 
