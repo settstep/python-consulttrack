@@ -4,6 +4,7 @@ Administrator routes for user management.
 
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_babel import gettext as _
+from flask_login import current_user
 
 from app.auth_utils import admin_required
 from app.extensions import db
@@ -84,3 +85,65 @@ def user_new():
                 return redirect(url_for("users.user_list"))
 
     return render_template("user_form.html")
+
+
+
+
+
+
+
+
+
+##########################
+# Route for toggling the active status of a user accountq
+##########################
+@users_bp.route(
+    "/users/<int:user_id>/toggle-active",
+    methods=["POST"]
+)
+@admin_required
+def user_toggle_active(user_id):
+    """
+    Toggle the active status of a user account.
+
+    Prevent administrators from disabling themselves
+    or the last active administrator.
+    """
+
+    user = db.get_or_404(User, user_id)
+
+    # Prevent administrators from disabling themselves.
+    if user.id == current_user.id and user.active:
+        flash(
+            _("You cannot deactivate your own account."),
+            "danger"
+        )
+        return redirect(url_for("users.user_list"))
+
+    # Prevent disabling the last active administrator.
+    if user.active and user.is_admin:
+
+        active_admin_count = db.session.scalar(
+            db.select(db.func.count(User.id)).where(
+                User.is_admin.is_(True),
+                User.active.is_(True)
+            )
+        )
+
+        if active_admin_count <= 1:
+            flash(
+                _("The last active administrator cannot be deactivated."),
+                "danger"
+            )
+            return redirect(url_for("users.user_list"))
+
+    user.active = not user.active
+
+    db.session.commit()
+
+    flash(
+        _("User status updated successfully."),
+        "success"
+    )
+
+    return redirect(url_for("users.user_list"))
