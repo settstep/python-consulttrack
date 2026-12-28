@@ -208,3 +208,63 @@ def user_reset_password(user_id):
         "user_reset_password.html",
         user=user
     )
+
+
+
+
+
+
+##########################
+# Route for deleting a user
+##########################
+@users_bp.route(
+    "/users/<int:user_id>/delete",
+    methods=["POST"]
+)
+@admin_required
+def user_delete(user_id):
+    """
+    Permanently delete a user account.
+
+    Prevent administrators from deleting themselves
+    or the last active administrator.
+    """
+
+    user = db.get_or_404(User, user_id)
+
+    # Prevent deleting your own account.
+    if user.id == current_user.id:
+        flash(
+            _("You cannot delete your own account."),
+            "danger"
+        )
+        return redirect(url_for("users.user_list"))
+
+    # Protect the last active administrator.
+    if user.is_admin and user.active:
+
+        active_admin_count = db.session.scalar(
+            db.select(db.func.count(User.id)).where(
+                User.is_admin.is_(True),
+                User.active.is_(True)
+            )
+        )
+
+        if active_admin_count <= 1:
+            flash(
+                _("The last active administrator cannot be deleted."),
+                "danger"
+            )
+            return redirect(url_for("users.user_list"))
+
+    username = user.username
+
+    db.session.delete(user)
+    db.session.commit()
+
+    flash(
+        _("User deleted successfully."),
+        "success"
+    )
+
+    return redirect(url_for("users.user_list"))

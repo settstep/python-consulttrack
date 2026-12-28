@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 09:38+0100\n"
+"POT-Creation-Date: 2026-12-28 10:06+0100\n"
 "PO-Revision-Date: 2026-12-17 13:53+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -100,6 +100,18 @@ msgstr "Benutzerstatus erfolgreich geändert."
 msgid "Password reset successfully."
 msgstr "Passwort erfolgreich zurückgesetzt."
 
+#: app/routes/users.py:238
+msgid "You cannot delete your own account."
+msgstr "Du kannst dein eigenes Benutzerkonto nicht löschen."
+
+#: app/routes/users.py:255
+msgid "The last active administrator cannot be deleted."
+msgstr "Der letzte aktive Administrator kann nicht gelöscht werden."
+
+#: app/routes/users.py:266
+msgid "User deleted successfully."
+msgstr "Benutzer erfolgreich gelöscht."
+
 #: app/templates/advisor_form.html:7
 msgid "Edit Advisor"
 msgstr "Berater bearbeiten"
@@ -121,12 +133,12 @@ msgid "Status"
 msgstr "Status"
 
 #: app/templates/advisor_form.html:71 app/templates/advisors.html:21
-#: app/templates/advisors.html:33 app/templates/users.html:92
+#: app/templates/advisors.html:33 app/templates/users.html:120
 msgid "Active"
 msgstr "aktiv"
 
 #: app/templates/advisor_form.html:93 app/templates/advisors.html:35
-#: app/templates/users.html:94
+#: app/templates/users.html:122
 msgid "Inactive"
 msgstr "inaktiv"
 
@@ -409,11 +421,19 @@ msgstr "Diesen Benutzer wirklich deaktivieren?"
 msgid "Activate"
 msgstr "Aktivieren"
 
-#: app/templates/users.html:100
+#: app/templates/users.html:101 app/templates/users.html:102
+msgid "Delete User"
+msgstr "Benutzer löschen"
+
+#: app/templates/users.html:106
+msgid "Really delete this user permanently?"
+msgstr "Diesen Benutzer wirklich dauerhaft löschen?"
+
+#: app/templates/users.html:128
 msgid "Administrator"
 msgstr "Administrator"
 
-#: app/templates/users.html:102
+#: app/templates/users.html:130
 msgid "User"
 msgstr "Benutzer"
 
