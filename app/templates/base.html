@@ -106,6 +106,19 @@
                     {{ _("Settings") }}
                 </a>
 
+
+                <!-- Admin Users Link -->
+                {% if current_user.is_authenticated and current_user.is_admin %}
+                    <a
+                        href="{{ url_for('users.user_list') }}"
+                        class="btn btn-outline-primary">
+
+                        {{ _("Users") }}
+
+                    </a>
+                {% endif %}
+
+                <!-- User Info and Logout -->
                 {% if current_user.is_authenticated %}
                     <span class="ms-3 me-2">
                         {{ current_user.username }}
@@ -130,6 +143,8 @@
                         </button>
                     </form>
                 {% endif %}
+
+
             </div>
 
             <hr>

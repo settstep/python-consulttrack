@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 15:00+0100\n"
+"POT-Creation-Date: 2026-12-28 09:05+0100\n"
 "PO-Revision-Date: 2026-12-17 13:53+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -78,16 +78,17 @@ msgstr "Name"
 msgid "Initials"
 msgstr "Initialen"
 
-#: app/templates/advisor_form.html:48
+#: app/templates/advisor_form.html:48 app/templates/users.html:12
 msgid "Status"
 msgstr "Status"
 
 #: app/templates/advisor_form.html:71 app/templates/advisors.html:21
-#: app/templates/advisors.html:33
+#: app/templates/advisors.html:33 app/templates/users.html:26
 msgid "Active"
 msgstr "aktiv"
 
 #: app/templates/advisor_form.html:93 app/templates/advisors.html:35
+#: app/templates/users.html:28
 msgid "Inactive"
 msgstr "inaktiv"
 
@@ -130,7 +131,11 @@ msgstr "Beratungen"
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: app/templates/base.html:129
+#: app/templates/base.html:116
+msgid "Users"
+msgstr "Benutzer"
+
+#: app/templates/base.html:142
 msgid "Logout"
 msgstr "Abmelden"
 
@@ -303,7 +308,7 @@ msgstr "Beratungen verwalten und Statistiken exportieren."
 msgid "Login"
 msgstr "Login"
 
-#: app/templates/login.html:24
+#: app/templates/login.html:24 app/templates/users.html:11
 msgid "Username"
 msgstr "Benutzer"
 
@@ -334,4 +339,20 @@ msgstr "Benutzerkonto"
 #: app/templates/settings.html:130
 msgid "Manage your account settings."
 msgstr "Benutzerkonto bearbeiten"
+
+#: app/templates/users.html:5
+msgid "User Management"
+msgstr "Benutzerverwaltung"
+
+#: app/templates/users.html:13
+msgid "Role"
+msgstr "Rolle"
+
+#: app/templates/users.html:34
+msgid "Administrator"
+msgstr "Administrator"
+
+#: app/templates/users.html:36
+msgid "User"
+msgstr "Benutzer"
 

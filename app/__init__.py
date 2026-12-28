@@ -55,6 +55,9 @@ def create_app():
     from app.routes.account import account_bp
     app.register_blueprint(account_bp)  
 
+    from app.routes.users import users_bp
+    app.register_blueprint(users_bp)
+
     from app.models import Advisor, Consultation
 
     return app
