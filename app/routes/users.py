@@ -147,3 +147,64 @@ def user_toggle_active(user_id):
     )
 
     return redirect(url_for("users.user_list"))
+
+
+
+
+
+
+
+##########################
+# Route for resetting a user's password
+##########################
+@users_bp.route(
+    "/users/<int:user_id>/reset-password",
+    methods=["GET", "POST"]
+)
+@admin_required
+def user_reset_password(user_id):
+    """
+    Allow administrators to reset a user's password.
+
+    The administrator assigns a new password without
+    needing to know the user's current password.
+    """
+
+    user = db.get_or_404(User, user_id)
+
+    if request.method == "POST":
+
+        password = request.form.get("password", "")
+        confirm_password = request.form.get(
+            "confirm_password", ""
+        )
+
+        if len(password) < 12:
+            flash(
+                _("Password must contain at least 12 characters."),
+                "danger"
+            )
+
+        elif password != confirm_password:
+            flash(
+                _("Passwords do not match."),
+                "danger"
+            )
+
+        else:
+            user.set_password(password)
+            db.session.commit()
+
+            flash(
+                _("Password reset successfully."),
+                "success"
+            )
+
+            return redirect(
+                url_for("users.user_list")
+            )
+
+    return render_template(
+        "user_reset_password.html",
+        user=user
+    )

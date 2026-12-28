@@ -30,6 +30,17 @@
         {% for user in users %}
             <tr>
                 <td>
+                    <!-- Reset Password Button -->
+                    <a
+                        href="{{ url_for('users.user_reset_password', user_id=user.id) }}"
+                        class="btn btn-warning"
+                        title="{{ _('Reset Password') }}"
+                        aria-label="{{ _('Reset Password') }}">
+
+                        <i class="bi bi-key" aria-hidden="true"></i>
+
+                    </a>
+                    <!-- Toggle Active Status Form -->
                     <form
                         method="post"
                         action="{{ url_for('users.user_toggle_active', user_id=user.id) }}"

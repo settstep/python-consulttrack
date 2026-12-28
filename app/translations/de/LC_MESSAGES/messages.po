@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 09:32+0100\n"
+"POT-Creation-Date: 2026-12-28 09:38+0100\n"
 "PO-Revision-Date: 2026-12-17 13:53+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -66,12 +66,13 @@ msgstr "SMS"
 msgid "Invalid username."
 msgstr "Ungültiger Benutzername."
 
-#: app/routes/users.py:56 app/templates/change_password.html:94
-#: app/templates/user_form.html:72
+#: app/routes/users.py:56 app/routes/users.py:184
+#: app/templates/change_password.html:94 app/templates/user_form.html:72
+#: app/templates/user_reset_password.html:65
 msgid "Password must contain at least 12 characters."
 msgstr "Passwort muss mindestens 12 Zeichen lang sein."
 
-#: app/routes/users.py:61
+#: app/routes/users.py:61 app/routes/users.py:190
 msgid "Passwords do not match."
 msgstr "Die Passwörter stimmen nicht überein."
 
@@ -92,9 +93,12 @@ msgid "The last active administrator cannot be deactivated."
 msgstr "Der letzte aktive Administrator kann nicht deaktiviert werden."
 
 #: app/routes/users.py:145
-#, fuzzy
 msgid "User status updated successfully."
 msgstr "Benutzerstatus erfolgreich geändert."
+
+#: app/routes/users.py:199
+msgid "Password reset successfully."
+msgstr "Passwort erfolgreich zurückgesetzt."
 
 #: app/templates/advisor_form.html:7
 msgid "Edit Advisor"
@@ -117,12 +121,12 @@ msgid "Status"
 msgstr "Status"
 
 #: app/templates/advisor_form.html:71 app/templates/advisors.html:21
-#: app/templates/advisors.html:33 app/templates/users.html:81
+#: app/templates/advisors.html:33 app/templates/users.html:92
 msgid "Active"
 msgstr "aktiv"
 
 #: app/templates/advisor_form.html:93 app/templates/advisors.html:35
-#: app/templates/users.html:83
+#: app/templates/users.html:94
 msgid "Inactive"
 msgstr "inaktiv"
 
@@ -133,6 +137,7 @@ msgstr "speichern"
 
 #: app/templates/advisor_form.html:109 app/templates/change_password.html:109
 #: app/templates/consultation_form.html:459 app/templates/user_form.html:82
+#: app/templates/user_reset_password.html:79
 msgid "Back"
 msgstr "zurück"
 
@@ -184,10 +189,12 @@ msgid "Current Password"
 msgstr "aktuelles Passwort"
 
 #: app/templates/change_password.html:57
+#: app/templates/user_reset_password.html:31
 msgid "New Password"
 msgstr "neues Passwort"
 
 #: app/templates/change_password.html:78 app/templates/user_form.html:58
+#: app/templates/user_reset_password.html:49
 msgid "Confirm New Password"
 msgstr "neues Passwort bestätigen"
 
@@ -340,7 +347,7 @@ msgid "Login"
 msgstr "Login"
 
 #: app/templates/login.html:24 app/templates/user_form.html:25
-#: app/templates/users.html:22
+#: app/templates/user_reset_password.html:8 app/templates/users.html:22
 msgid "Username"
 msgstr "Benutzer"
 
@@ -376,6 +383,12 @@ msgstr "Benutzerkonto bearbeiten"
 msgid "Add User"
 msgstr "Benutzer hinzufügen"
 
+#: app/templates/user_reset_password.html:5
+#: app/templates/user_reset_password.html:73 app/templates/users.html:37
+#: app/templates/users.html:38
+msgid "Reset Password"
+msgstr "Passwort zurücksetzen"
+
 #: app/templates/users.html:5
 msgid "User Management"
 msgstr "Benutzerverwaltung"
@@ -384,23 +397,23 @@ msgstr "Benutzerverwaltung"
 msgid "Role"
 msgstr "Rolle"
 
-#: app/templates/users.html:49 app/templates/users.html:50
+#: app/templates/users.html:60 app/templates/users.html:61
 msgid "Deactivate"
 msgstr "Deaktivieren"
 
-#: app/templates/users.html:54
+#: app/templates/users.html:65
 msgid "Really deactivate this user?"
 msgstr "Diesen Benutzer wirklich deaktivieren?"
 
-#: app/templates/users.html:65 app/templates/users.html:66
+#: app/templates/users.html:76 app/templates/users.html:77
 msgid "Activate"
 msgstr "Aktivieren"
 
-#: app/templates/users.html:89
+#: app/templates/users.html:100
 msgid "Administrator"
 msgstr "Administrator"
 
-#: app/templates/users.html:91
+#: app/templates/users.html:102
 msgid "User"
 msgstr "Benutzer"
 
