@@ -4,6 +4,16 @@
 
 <h2>{{ _("User Management") }}</h2>
 
+<p>
+    <a
+        href="{{ url_for('users.user_new') }}"
+        class="btn btn-success btn-lg">
+
+        {{ _("Add User") }}
+
+    </a>
+</p>
+
 <table class="table table-striped">
 
     <thead>

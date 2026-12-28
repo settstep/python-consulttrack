@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ _("Add User") }}</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert alert-{{ category }}" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+<form method="post">
+
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+    >
+
+    <div class="mb-3">
+        <label for="username" class="form-label">
+            {{ _("Username") }}
+        </label>
+
+        <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-control"
+            maxlength="100"
+            value="{{ request.form.get('username', '') }}"
+            autocomplete="off"
+            required
+        >
+    </div>
+
+    <div class="mb-3">
+        <label for="password" class="form-label">
+            {{ _("Password") }}
+        </label>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            autocomplete="new-password"
+            minlength="12"
+            required
+        >
+    </div>
+
+    <div class="mb-3">
+        <label for="confirm_password" class="form-label">
+            {{ _("Confirm New Password") }}
+        </label>
+
+        <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            class="form-control"
+            autocomplete="new-password"
+            minlength="12"
+            required
+        >
+    </div>
+
+    <p>{{ _("Password must contain at least 12 characters.") }}</p>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-lg">
+            {{ _("Save") }}
+        </button>
+
+        <a
+            href="{{ url_for('users.user_list') }}"
+            class="btn btn-secondary btn-lg">
+            {{ _("Back") }}
+        </a>
+    </div>
+
+</form>
+
+{% endblock %}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 09:05+0100\n"
+"POT-Creation-Date: 2026-12-28 09:23+0100\n"
 "PO-Revision-Date: 2026-12-17 13:53+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -62,6 +62,27 @@ msgstr "E-Mail"
 msgid "SMS"
 msgstr "SMS"
 
+#: app/routes/users.py:51
+msgid "Invalid username."
+msgstr "Ungültiger Benutzername."
+
+#: app/routes/users.py:55 app/templates/change_password.html:94
+#: app/templates/user_form.html:72
+msgid "Password must contain at least 12 characters."
+msgstr "Passwort muss mindestens 12 Zeichen lang sein."
+
+#: app/routes/users.py:60
+msgid "Passwords do not match."
+msgstr "Die Passwörter stimmen nicht überein."
+
+#: app/routes/users.py:68
+msgid "Username already exists."
+msgstr "Der Benutzername existiert bereits."
+
+#: app/routes/users.py:82
+msgid "User created successfully."
+msgstr "Benutzer erfolgreich angelegt."
+
 #: app/templates/advisor_form.html:7
 msgid "Edit Advisor"
 msgstr "Berater bearbeiten"
@@ -78,27 +99,27 @@ msgstr "Name"
 msgid "Initials"
 msgstr "Initialen"
 
-#: app/templates/advisor_form.html:48 app/templates/users.html:12
+#: app/templates/advisor_form.html:48 app/templates/users.html:22
 msgid "Status"
 msgstr "Status"
 
 #: app/templates/advisor_form.html:71 app/templates/advisors.html:21
-#: app/templates/advisors.html:33 app/templates/users.html:26
+#: app/templates/advisors.html:33 app/templates/users.html:36
 msgid "Active"
 msgstr "aktiv"
 
 #: app/templates/advisor_form.html:93 app/templates/advisors.html:35
-#: app/templates/users.html:28
+#: app/templates/users.html:38
 msgid "Inactive"
 msgstr "inaktiv"
 
 #: app/templates/advisor_form.html:102 app/templates/consultation_form.html:452
-#: app/templates/settings.html:68
+#: app/templates/settings.html:68 app/templates/user_form.html:76
 msgid "Save"
 msgstr "speichern"
 
 #: app/templates/advisor_form.html:109 app/templates/change_password.html:109
-#: app/templates/consultation_form.html:459
+#: app/templates/consultation_form.html:459 app/templates/user_form.html:82
 msgid "Back"
 msgstr "zurück"
 
@@ -152,13 +173,9 @@ msgstr "aktuelles Passwort"
 msgid "New Password"
 msgstr "neues Passwort"
 
-#: app/templates/change_password.html:78
+#: app/templates/change_password.html:78 app/templates/user_form.html:58
 msgid "Confirm New Password"
 msgstr "neues Passwort bestätigen"
-
-#: app/templates/change_password.html:94
-msgid "Password must contain at least 12 characters."
-msgstr "Passwort muss mindestens 12 Zeichen lang sein."
 
 #: app/templates/consultation_form.html:7
 msgid "Edit Consultation"
@@ -308,11 +325,12 @@ msgstr "Beratungen verwalten und Statistiken exportieren."
 msgid "Login"
 msgstr "Login"
 
-#: app/templates/login.html:24 app/templates/users.html:11
+#: app/templates/login.html:24 app/templates/user_form.html:25
+#: app/templates/users.html:21
 msgid "Username"
 msgstr "Benutzer"
 
-#: app/templates/login.html:41
+#: app/templates/login.html:41 app/templates/user_form.html:42
 msgid "Password"
 msgstr "Passwort"
 
@@ -340,19 +358,23 @@ msgstr "Benutzerkonto"
 msgid "Manage your account settings."
 msgstr "Benutzerkonto bearbeiten"
 
+#: app/templates/user_form.html:5 app/templates/users.html:12
+msgid "Add User"
+msgstr "Benutzer hinzufügen"
+
 #: app/templates/users.html:5
 msgid "User Management"
 msgstr "Benutzerverwaltung"
 
-#: app/templates/users.html:13
+#: app/templates/users.html:23
 msgid "Role"
 msgstr "Rolle"
 
-#: app/templates/users.html:34
+#: app/templates/users.html:44
 msgid "Administrator"
 msgstr "Administrator"
 
-#: app/templates/users.html:36
+#: app/templates/users.html:46
 msgid "User"
 msgstr "Benutzer"
 
