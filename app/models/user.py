@@ -40,6 +40,13 @@ class User(UserMixin, db.Model):
         default=True
     )
 
+    # Admin flag indicating whether the user has administrative privileges.
+    is_admin = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False
+    )
+
     @property
     def is_active(self):
         """Return whether this account is active."""
