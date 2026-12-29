@@ -61,11 +61,11 @@
 
 ### Test
 
-- [ ] Mit Schlüssel startet ConsultTrack, Login und CSRF funktionieren.
-- [ ] Ohne Schlüssel bricht der Start mit verständlichem Fehler ab.
-- [ ] Windows und NAS verwenden unterschiedliche, stabile Schlüssel.
-- [ ] Keine Schlüssel in Git, Logs oder Screenshots.
-- [ ] Nach Schlüsselwechsel erneute Anmeldung erfolgreich (alte Sessions werden ungültig).
+- [x] Mit Schlüssel startet ConsultTrack, Login und CSRF funktionieren.
+- [x] Ohne Schlüssel bricht der Start mit verständlichem Fehler ab.
+- [x] Windows und NAS verwenden unterschiedliche, stabile Schlüssel.
+- [x] Keine Schlüssel in Git, Logs oder Screenshots.
+- [x] Nach Schlüsselwechsel erneute Anmeldung erfolgreich (alte Sessions werden ungültig).
 
 **Commit:** `security: require secret key from environment`
 
