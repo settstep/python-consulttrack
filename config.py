@@ -8,10 +8,9 @@ SQLALCHEMY_DATABASE_URI = \
 
 SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-SECRET_KEY = os.getenv(
-    "SECRET_KEY",
-    "dev-secret-key"
-)
+SECRET_KEY = os.environ.get("CONSULTTRACK_SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("CONSULTTRACK_SECRET_KEY is required")
 
 HOST = "0.0.0.0"
 PORT = 8087

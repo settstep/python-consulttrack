@@ -25,6 +25,12 @@ if [ -f "$PID_FILE" ]; then
     rm -f "$PID_FILE"
 fi
 
+# Load environment variables from the configuration file.
+set -a
+. /volume1/projects/consulttrack-config/consulttrack.env
+set +a
+
+
 # Start the application in the background.
 nohup "$PYTHON" "$RUN_SCRIPT" \
     > "$LOG_FILE" 2>&1 < /dev/null &
