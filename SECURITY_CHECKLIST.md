@@ -83,9 +83,9 @@ Bei HTTPS `CONSULTTRACK_COOKIE_SECURE=true` setzen. **Nicht** auf der bisherigen
 
 ### Test
 
-- [ ] Login, Spracheinstellung und Logout funktionieren unter Windows und NAS.
-- [ ] In Edge-Entwicklertools unter Application/Storage → Cookies: `HttpOnly`, `SameSite`, `Secure` prüfen.
-- [ ] HTTPS-Installation setzt `Secure`.
+- [x] Login, Spracheinstellung und Logout funktionieren unter Windows und NAS.
+- [x] In Edge-Entwicklertools unter Application/Storage → Cookies: `HttpOnly`, `SameSite`, `Secure` prüfen.
+- [x] HTTPS-Installation setzt `Secure`.
 
 **Commit:** `security: harden session cookie settings`
 
