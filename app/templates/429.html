@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="alert alert-warning" role="alert">
+
+    <h2>{{ _("Too Many Requests") }}</h2>
+
+    <p>
+        {{ _("Too many login attempts. Please try again later.") }}
+    </p>
+
+</div>
+
+<a
+    href="{{ url_for('auth.login') }}"
+    class="btn btn-outline-primary btn-lg">
+
+    {{ _("Back to Login") }}
+
+</a>
+
+{% endblock %}

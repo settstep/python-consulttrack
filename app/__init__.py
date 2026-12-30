@@ -1,4 +1,4 @@
-from flask import Flask, request, session
+from flask import Flask, request, session, render_template
 from app.extensions import db, migrate, babel, login_manager, csrf
 from app.version import VERSION
 from app.models import Advisor, Consultation
@@ -59,5 +59,13 @@ def create_app():
     app.register_blueprint(users_bp)
 
     from app.models import Advisor, Consultation
+
+    from app.extensions import limiter
+    limiter.init_app(app)
+
+    # Display a localized error page when a rate limit is exceeded.
+    @app.errorhandler(429)
+    def ratelimit_handler(error):
+        return render_template("429.html"), 429
 
     return app

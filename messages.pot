@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 10:06+0100\n"
+"POT-Creation-Date: 2026-12-29 09:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -109,6 +109,18 @@ msgstr ""
 
 #: app/routes/users.py:266
 msgid "User deleted successfully."
+msgstr ""
+
+#: app/templates/429.html:7
+msgid "Too Many Requests"
+msgstr ""
+
+#: app/templates/429.html:10
+msgid "Too many login attempts. Please try again later."
+msgstr ""
+
+#: app/templates/429.html:19
+msgid "Back to Login"
 msgstr ""
 
 #: app/templates/advisor_form.html:7

@@ -19,11 +19,15 @@ from flask_login import (
 from app.extensions import db
 from app.models import User
 
+from app.extensions import limiter
+
+
 
 auth_bp = Blueprint("auth", __name__)
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
+@limiter.limit("5 per minute", methods=["POST"])
 def login():
     """
     Authenticate a user with username and password.

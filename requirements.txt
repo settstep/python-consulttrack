@@ -7,3 +7,4 @@ python-dotenv
 waitress
 Flask-Login
 Flask-WTF
+Flask-Limiter

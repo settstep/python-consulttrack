@@ -114,10 +114,10 @@ Bei HTTPS `CONSULTTRACK_COOKIE_SECURE=true` setzen. **Nicht** auf der bisherigen
 
 ### Test
 
-- [ ] Wiederholte Fehlversuche führen zu HTTP 429.
-- [ ] Nach Ablauf des Limits funktioniert die Anmeldung wieder.
-- [ ] Normale Navigation bleibt möglich.
-- [ ] Verhalten auf dem NAS nach Neustart und bei mehreren Clients geprüft.
+- [x] Wiederholte Fehlversuche führen zu HTTP 429.
+- [x] Nach Ablauf des Limits funktioniert die Anmeldung wieder.
+- [x] Normale Navigation bleibt möglich.
+- [x] Verhalten auf dem NAS nach Neustart und bei mehreren Clients geprüft.
 
 **Commit:** `security: limit repeated login attempts`
 
